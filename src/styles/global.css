@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@fontsource-variable/raleway";
+
+/* Shade Global brand tokens.
+   Logo colours were measured from the original logo file.
+   brand-cyan-ink is a darker cyan for body-size text: the logo cyan is
+   2.9:1 on white, below WCAG AA (4.5:1); #0077A8 is 5.0:1. */
+@theme {
+  --color-brand-cyan: #01a1dd;
+  --color-brand-cyan-ink: #0077a8;
+  --color-brand-gray: #8b8c8e;
+  --color-ink: #111111;
+  --font-sans: "Raleway Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { @apply text-ink antialiased; }
+  h1, h2, h3 { @apply font-extralight tracking-tight; }
+  a { @apply text-brand-cyan-ink underline-offset-4 hover:underline; }
+}

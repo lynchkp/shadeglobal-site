@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import hero from '../assets/home/hero-climber.jpg';
+import slopestyle from '../assets/home/beijing-slopestyle.jpg';
+import gymnast from '../assets/home/gymnast-rio.jpg';
+import fencer from '../assets/home/fencer-rio.jpg';
+import racer from '../assets/home/wheelchair-racer.jpg';
+
+const rows = [
+  {
+    title: 'Excellence in Sport and Entertainment Marketing',
+    body: [
+      'Amidst the rapidly evolving marketplace, the traditional understandings of artist, sport and athlete sponsorships no longer apply. Collaborative marketing programs should now be based upon much more than social media presence, name recognition and individual performance. Excellence in sports and entertainment marketing must be grounded in the pursuit of enduring relationships, bold creativity and vigilant integrity.',
+      'At Shade Global, strategic thinking, coordinated tactics and disciplined execution will drive success in this expanding media universe.',
+    ],
+    img: slopestyle,
+    alt: 'A freestyle skier in the air above the Beijing 2022 Olympic slopestyle course',
+    links: [],
+  },
+  {
+    title: 'Our Talent',
+    body: [
+      'Shade Global has represented a plethora of diverse talent across the decades. Working across sport and industry, we have assembled a team of innovators and champions. Through the disciplined execution of imaginative marketing and branding strategies, our talent supersede the traditional bounds of “celebrity”.',
+    ],
+    img: gymnast,
+    alt: 'A USA gymnast in a split leap on the balance beam at the Rio 2016 Olympics',
+    links: [
+      { href: '/athletes', label: 'Our Athletes' },
+      { href: '/brand-development', label: 'Brand Development and Entertainment Partners' },
+    ],
+  },
+  {
+    title: 'Partnerships and Media',
+    body: [
+      'Through our longstanding relationships with brands and individuals, Shade Global aligns with an array of corporate partners. Having consistently prioritized personal integrity and professional enhancement, we create long-lasting strategic connections and amplified media opportunities that drive collaborative marketing programs.',
+    ],
+    img: fencer,
+    alt: 'A USA fencer celebrating on the piste at the Rio 2016 Olympics',
+    links: [
+      { href: '/news', label: 'Recent Press' },
+      { href: '/partners', label: 'Partners' },
+    ],
+  },
+];
+---
+<Base>
+  <section class="relative isolate flex min-h-[80vh] items-end overflow-hidden bg-ink">
+    <Image
+      src={hero}
+      alt="A climber on an overhanging orange rock face"
+      widths={[480, 750]}
+      sizes="100vw"
+      class="absolute inset-0 -z-10 h-full w-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+    <div class="mx-auto w-full max-w-7xl px-6 pb-16">
+      <h1 class="text-6xl leading-[0.95] text-white md:text-8xl">Reach<br />New<br />Heights.</h1>
+      <p class="mt-6 max-w-md text-lg text-white/85">Sports marketing and entertainment management built on lasting relationships.</p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl space-y-24 px-6 py-24 md:space-y-32">
+    {rows.map((r, i) => (
+      <section class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+        <Image
+          src={r.img}
+          alt={r.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 768px) 50vw, 100vw"
+          class:list={['aspect-[4/3] w-full rounded-sm object-cover', i % 2 === 1 && 'md:order-2']}
+        />
+        <div>
+          <h2 class="text-4xl md:text-5xl">{r.title}</h2>
+          {r.body.map((p) => <p class="mt-6 leading-relaxed text-ink/75">{p}</p>)}
+          {r.links.length > 0 && (
+            <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-medium">
+              {r.links.map((l) => <li><a href={l.href}>{l.label} →</a></li>)}
+            </ul>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="relative isolate overflow-hidden">
+    <Image src={racer} alt="A wheelchair racer leaning forward in a racing chair" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-black/55"></div>
+    <div class="mx-auto max-w-7xl px-6 py-28 text-white">
+      <h2 class="text-4xl md:text-5xl">Meet the Team</h2>
+      <p class="mt-4 max-w-xl text-white/85">Our website only tells you so much of our story. Reach out and get to know the real us, unfiltered.</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="/team" class="rounded-full bg-brand-cyan px-6 py-3 font-semibold text-white no-underline hover:bg-brand-cyan-ink">Meet the Team</a>
+        <a href="/contact" class="rounded-full border border-white/70 px-6 py-3 font-semibold text-white no-underline hover:bg-white/10">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</Base>
