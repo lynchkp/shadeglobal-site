@@ -1,17 +1,97 @@
 ---
+import { getEmDashCollection } from 'emdash';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { INQUIRY_TYPES } from '../lib/inquiries';
+import { bySortOrder } from '../lib/cms';
+
+const q = Astro.url.searchParams;
+const sent = q.get('sent') === '1';
+const error = q.get('error');
+const { entries, cacheHint } = await getEmDashCollection('athletes', { status: 'published' });
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const athletes = [...entries].sort(bySortOrder).map((a: any) => a.data.title as string);
+const preAthlete = athletes.includes(q.get('athlete') ?? '') ? q.get('athlete')! : '';
+const preType = (INQUIRY_TYPES as readonly string[]).includes(q.get('type') ?? '') ? q.get('type')! : preAthlete ? INQUIRY_TYPES[0] : '';
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const errors: Record<string, string> = {
+  missing: 'Please add your name, a valid email address and a message.',
+  verify: 'We couldn’t confirm you’re not a robot. Please try again.',
+  server: 'Something went wrong sending your message. Please try again, or email info@shadeglobal.com.',
+};
+const field = 'mt-2 block w-full rounded-sm border border-line-strong bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:border-brand-cyan-ink focus:outline-none focus:ring-2 focus:ring-brand-cyan/30';
+const label = 'block text-sm font-semibold text-ink';
 ---
-<Base title="Contact Us" description="Contact Shade Global in New York and Florida.">
+<Base title="Contact Us" description="Start a partnership with Shade Global and its athletes: brand partnerships, appearances, media and representation.">
   <PageHeader title="Contact Us" intro="Sponsorship, media or representation inquiries: we would love to hear from you." />
-  <div class="mx-auto grid max-w-5xl gap-12 px-6 py-16 md:grid-cols-2">
-    <div class="space-y-8">
+  <div class="mx-auto grid max-w-7xl gap-16 px-6 py-16 lg:grid-cols-[3fr_2fr]">
+    <section id="inquiry" aria-labelledby="inquiry-title" class="scroll-mt-28">
+      <h2 id="inquiry-title" class="text-3xl">Start a conversation</h2>
+      {sent ? (
+        <div role="status" class="mt-8 rounded-sm border-l-2 border-brand-cyan bg-mist px-6 py-8">
+          <p class="text-xl">Thank you. Your message is on its way.</p>
+          <p class="mt-2 text-ink/75">Our team reads every inquiry and will be in touch soon.</p>
+          <p class="mt-6"><a href="/athletes">Explore our athletes →</a></p>
+        </div>
+      ) : (
+        <form method="post" action="/api/inquiry" class="mt-8 grid gap-6 sm:grid-cols-2">
+          {error && <p role="alert" class="rounded-sm border-l-2 border-red-700 bg-red-50 px-4 py-3 text-red-900 sm:col-span-2">{errors[error] ?? errors.server}</p>}
+          <div class="sm:col-span-2">
+            <label for="inquiry_type" class={label}>What can we help with?</label>
+            <select id="inquiry_type" name="inquiry_type" required class={field}>
+              <option value="" disabled selected={!preType}>Choose one</option>
+              {INQUIRY_TYPES.map((t) => <option selected={t === preType}>{t}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="name" class={label}>Name</label>
+            <input id="name" name="name" required autocomplete="name" class={field} />
+          </div>
+          <div>
+            <label for="email" class={label}>Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email" class={field} />
+          </div>
+          <div>
+            <label for="organization" class={label}>Company or organization <span class="font-normal text-brand-gray-ink">(optional)</span></label>
+            <input id="organization" name="organization" autocomplete="organization" class={field} />
+          </div>
+          <div>
+            <label for="phone" class={label}>Phone <span class="font-normal text-brand-gray-ink">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" class={field} />
+          </div>
+          {athletes.length > 0 && (
+            <div class="sm:col-span-2">
+              <label for="athlete" class={label}>Athlete <span class="font-normal text-brand-gray-ink">(optional)</span></label>
+              <select id="athlete" name="athlete" class={field}>
+                <option value="">No specific athlete</option>
+                {athletes.map((a) => <option selected={a === preAthlete}>{a}</option>)}
+              </select>
+            </div>
+          )}
+          <div class="sm:col-span-2">
+            <label for="message" class={label}>Message</label>
+            <textarea id="message" name="message" required rows="6" maxlength="5000" class={field} placeholder="Tell us about your brand, event or story, and your timing."></textarea>
+          </div>
+          <div aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="page" value={q.get('from') ?? '/contact'} />
+          {siteKey && <div class="cf-turnstile sm:col-span-2" data-sitekey={siteKey} data-theme="light"></div>}
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
+            <button type="submit" class="rounded-full bg-brand-cyan-ink px-8 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-cyan-deep">Send message</button>
+            <p class="text-sm text-brand-gray-ink">We use your details only to reply. See our <a href="/privacy">privacy policy</a>.</p>
+          </div>
+        </form>
+      )}
+      {siteKey && !sent && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+    </section>
+
+    <aside class="space-y-8 lg:border-l lg:border-line lg:pl-12">
+      <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray-ink">Email</h2><p class="mt-2 text-lg"><a href="mailto:info@shadeglobal.com">info@shadeglobal.com</a></p></div>
+      <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray-ink">Phone</h2><p class="mt-2 text-lg"><a href="tel:+12123075128">212.307.5128</a></p></div>
       <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray-ink">New York</h2><address class="mt-2 text-lg not-italic">171 West 57th Street<br />New York, NY 10019</address></div>
       <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray-ink">Mailing address</h2><address class="mt-2 text-lg not-italic">P.O. Box 1498<br />Ormond Beach, FL 32175</address></div>
-    </div>
-    <div class="space-y-8">
-      <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray-ink">Phone</h2><p class="mt-2 text-lg"><a href="tel:+12123075128">212.307.5128</a></p></div>
-      <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray-ink">Email</h2><p class="mt-2 text-lg"><a href="mailto:info@shadeglobal.com">info@shadeglobal.com</a></p></div>
       <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray-ink">Follow</h2>
         <ul class="mt-2 flex gap-5 text-lg">
           <li><a href="https://www.instagram.com/shadeglobal/">Instagram</a></li>
@@ -19,6 +99,6 @@ import PageHeader from '../components/PageHeader.astro';
           <li><a href="https://www.facebook.com/ShadeGlobal">Facebook</a></li>
         </ul>
       </div>
-    </div>
+    </aside>
   </div>
 </Base>

@@ -54,8 +54,14 @@ const medalColor = { gold: 'bg-medal-gold', silver: 'bg-medal-silver', bronze: '
           )}
           <h1 {...athlete.edit.title} class="mt-5 text-6xl leading-[0.95] md:text-8xl">{d.title}</h1>
           {d.headline && <p {...athlete.edit.headline} class="mt-5 max-w-xl text-xl text-white/80">{d.headline}</p>}
+          <p class="mt-8">
+            <a href={`/contact?athlete=${encodeURIComponent(d.title)}&from=${encodeURIComponent(Astro.url.pathname)}#inquiry`}
+               class="inline-block rounded-full bg-brand-cyan-ink px-7 py-3 font-semibold text-white no-underline transition hover:-translate-y-0.5 hover:bg-brand-cyan-deep hover:no-underline">
+              Work with {d.title.split(' ')[0]}
+            </a>
+          </p>
           {socials.length > 0 && (
-            <ul class="mt-8 flex flex-wrap gap-3">
+            <ul class="mt-6 flex flex-wrap gap-3">
               {socials.map(([label, url]) => (
                 <li>
                   <a href={url} rel="noopener" target="_blank" aria-label={`${d.title} on ${label}`} title={label}

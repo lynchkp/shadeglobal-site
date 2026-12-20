@@ -343,6 +343,83 @@
 					"searchable": true
 				}
 			]
+		},
+		{
+			"slug": "inquiries",
+			"label": "Inquiries",
+			"labelSingular": "Inquiry",
+			"icon": "inbox",
+			"sortOrder": 0,
+			"description": "Messages sent through the contact form. Never shown on the website.",
+			"supports": [
+				"drafts"
+			],
+			"routable": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "email",
+					"label": "Email",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "organization",
+					"label": "Company or organization",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "phone",
+					"label": "Phone",
+					"type": "string"
+				},
+				{
+					"slug": "inquiry_type",
+					"label": "Type of inquiry",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Brand partnership or endorsement",
+							"Speaking or appearance",
+							"Media or press",
+							"Athlete representation",
+							"Something else"
+						]
+					}
+				},
+				{
+					"slug": "athlete",
+					"label": "Athlete",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "message",
+					"label": "Message",
+					"type": "text",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "page",
+					"label": "Sent from page",
+					"type": "string"
+				},
+				{
+					"slug": "handled",
+					"label": "Handled",
+					"type": "boolean",
+					"defaultValue": false
+				}
+			]
 		}
 	],
 	"taxonomies": [

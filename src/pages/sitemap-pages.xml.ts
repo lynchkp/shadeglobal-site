@@ -5,7 +5,7 @@ import { getSiteSettings } from 'emdash';
  * Sitemap for the fixed pages that live in code rather than the CMS.
  * Athletes, news and CMS pages are listed by EmDash at /sitemap.xml.
  */
-const PATHS = ['/', '/team', '/athletes', '/news', '/brand-development', '/partners', '/contact'];
+const PATHS = ['/', '/team', '/athletes', '/news', '/brand-development', '/partners', '/contact', '/privacy'];
 
 export const GET: APIRoute = async ({ url }) => {
   const settings = await getSiteSettings();
