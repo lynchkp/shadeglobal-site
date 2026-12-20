@@ -19,6 +19,9 @@ export default defineConfig({
     env: {
       DB: bindings.d1({ name: 'shadeglobal-site' }),
       MEDIA: bindings.r2({ name: 'shadeglobal-media' }),
+      // Astro sessions. KV bindings are matched by ID, so it's pinned to the
+      // namespace the first deploy created ("shadeglobal-site-session").
+      SESSION: bindings.kv({ id: '7598d6e6600844608ab56d5004900b33' }),
       EMDASH_ROOMS: bindings.durableObject({
         worker: 'shadeglobal-site',
         exportName: 'EmDashRoom',
