@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "deploy": "astro build && cf deploy --prebuilt",
     "typecheck": "astro check",
-    "release": "cf deploy --prebuilt"
+    "release": "npm run migrate:status; cf deploy --prebuilt",
+    "migrate:status": "emdash migrate --status --cloudflare-config cloudflare.config.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
