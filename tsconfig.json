@@ -1,5 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
+  "compilerOptions": { "types": ["node"] },
+  "include": ["src", ".astro/types.d.ts", ".cloudflare/types/index.d.ts", "emdash-env.d.ts"],
   "exclude": ["dist"]
 }

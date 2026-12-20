@@ -1,0 +1,26 @@
+---
+import { getEmDashCollection } from 'emdash';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import NewsCard from '../../components/NewsCard.astro';
+
+const cursor = Astro.url.searchParams.get('after') ?? undefined;
+const { entries, cacheHint, nextCursor } = await getEmDashCollection('news', {
+  status: 'published', limit: 12, orderBy: { published_at: 'desc' }, cursor,
+});
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+<Base title="Recent News" description="Press and announcements from Shade Global and its athletes.">
+  <PageHeader title="Recent News" />
+  <div class="mx-auto max-w-7xl px-6 py-16">
+    {entries.length === 0 ? <p class="text-ink/70">No news yet.</p> : (
+      <div class="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+        {entries.map((p) => <NewsCard post={p} />)}
+      </div>
+    )}
+    <div class="mt-16 flex justify-between">
+      {cursor ? <a href="/news">← Newest</a> : <span />}
+      {nextCursor && <a href={`/news?after=${encodeURIComponent(nextCursor)}`}>Older news →</a>}
+    </div>
+  </div>
+</Base>

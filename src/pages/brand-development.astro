@@ -1,0 +1,33 @@
+---
+import { getEmDashCollection } from 'emdash';
+import { Image, PortableText } from 'emdash/ui';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { bySortOrder } from '../lib/cms';
+
+const { entries, cacheHint } = await getEmDashCollection('clients', { status: 'published' });
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const clients = [...entries].sort(bySortOrder);
+const youtubeId = (url?: string) => url?.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/)?.[1];
+---
+<Base title="Brand Development" description="Brand development and entertainment clients of Shade Global.">
+  <PageHeader title="Brand Development" intro="Filmmakers, authors, brands and organizations we have helped grow." />
+  <div class="mx-auto max-w-5xl divide-y divide-black/5 px-6">
+    {clients.map((c) => {
+      const d = c.data as any;
+      const vid = youtubeId(d.video_url);
+      return (
+        <section class="grid gap-8 py-16 md:grid-cols-[1fr_2fr] md:gap-12">
+          <div>{d.image && <Image image={d.image} width={480} class="w-full rounded-sm object-contain" />}</div>
+          <div>
+            <h2 class="text-3xl md:text-4xl">{d.title}</h2>
+            {d.role && <p class="mt-2 text-sm font-semibold uppercase tracking-widest text-brand-cyan-ink">{d.role}</p>}
+            <div class="rich mt-6 space-y-4 leading-relaxed text-ink/80"><PortableText value={d.summary} /></div>
+            {vid && <div class="mt-8 aspect-video"><iframe class="h-full w-full rounded-sm" src={`https://www.youtube-nocookie.com/embed/${vid}`} title={`${d.title} video`} loading="lazy" allowfullscreen></iframe></div>}
+            {d.website && <p class="mt-6"><a href={d.website} rel="noopener">Visit website →</a></p>}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>

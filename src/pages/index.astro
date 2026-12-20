@@ -1,11 +1,28 @@
 ---
 import { Image } from 'astro:assets';
+import { getEmDashCollection } from 'emdash';
+import { Image as CmsImage } from 'emdash/ui';
 import Base from '../layouts/Base.astro';
+import AthleteCard from '../components/AthleteCard.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { bySortOrder } from '../lib/cms';
 import hero from '../assets/home/hero-climber.jpg';
 import slopestyle from '../assets/home/beijing-slopestyle.jpg';
 import gymnast from '../assets/home/gymnast-rio.jpg';
 import fencer from '../assets/home/fencer-rio.jpg';
 import racer from '../assets/home/wheelchair-racer.jpg';
+
+const [athletesRes, newsRes, partnersRes] = await Promise.all([
+  getEmDashCollection('athletes', { status: 'published', where: { featured: true } }),
+  getEmDashCollection('news', { status: 'published', limit: 3, orderBy: { published_at: 'desc' } }),
+  getEmDashCollection('partners', { status: 'published' }),
+]);
+if (Astro.cache?.enabled) {
+  for (const r of [athletesRes, newsRes, partnersRes]) Astro.cache.set(r.cacheHint);
+}
+const featured = [...athletesRes.entries].sort(bySortOrder).slice(0, 4);
+const latestNews = newsRes.entries;
+const partners = [...partnersRes.entries].sort(bySortOrder);
 
 const rows = [
   {
@@ -84,6 +101,48 @@ const rows = [
       </section>
     ))}
   </div>
+
+
+  {featured.length > 0 && (
+    <section class="bg-neutral-50 py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="flex items-end justify-between gap-6">
+          <h2 class="text-4xl md:text-5xl">Our Athletes</h2>
+          <a href="/athletes" class="font-medium">All athletes →</a>
+        </div>
+        <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((a) => <AthleteCard athlete={a} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {latestNews.length > 0 && (
+    <section class="mx-auto max-w-7xl px-6 py-24">
+      <div class="flex items-end justify-between gap-6">
+        <h2 class="text-4xl md:text-5xl">Recent News</h2>
+        <a href="/news" class="font-medium">All news →</a>
+      </div>
+      <div class="mt-12 grid gap-10 md:grid-cols-3">
+        {latestNews.map((p) => <NewsCard post={p} />)}
+      </div>
+    </section>
+  )}
+
+  {partners.length > 0 && (
+    <section class="border-y border-black/5 py-16">
+      <div class="mx-auto max-w-7xl px-6">
+        <p class="text-center text-xs font-semibold uppercase tracking-widest text-brand-gray">Partners</p>
+        <ul class="mt-10 grid grid-cols-2 items-center gap-x-10 gap-y-8 sm:grid-cols-4 lg:grid-cols-8">
+          {partners.map((p) => (
+            <li class="flex h-16 items-center justify-center">
+              <CmsImage image={p.data.logo} width={240} alt={p.data.title} class="max-h-16 w-auto object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <section class="relative isolate overflow-hidden">
     <Image src={racer} alt="A wheelchair racer leaning forward in a racing chair" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 h-full w-full object-cover" />

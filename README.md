@@ -1,16 +1,33 @@
 # shadeglobal.com
 
-The rebuild of [shadeglobal.com](https://shadeglobal.com): a static [Astro](https://astro.build) site styled with Tailwind CSS and deployed to Cloudflare Workers (static assets).
+The rebuild of [shadeglobal.com](https://shadeglobal.com): an [Astro](https://astro.build) site with the [EmDash](https://emdashcms.com) CMS, styled with Tailwind CSS and deployed to Cloudflare Workers. Content lives in Cloudflare D1 (database) and R2 (media) and is edited in the admin at `/_emdash/admin`.
 
 ## Develop
 
 ```sh
 npm install
-npm run dev        # http://localhost:4321
-npm run build      # outputs ./dist
-npm run preview    # build, then serve with wrangler like production
-npm run deploy     # build and deploy to Cloudflare (needs `wrangler login`)
+npm run dev        # http://localhost:4321 (admin at /_emdash/admin)
+npm run build      # build for Cloudflare
+npm run deploy     # build and deploy with the Cloudflare CLI (needs `npx cf auth login`)
 ```
+
+To load the sample content locally, start the dev server and open
+`http://localhost:4321/_emdash/api/setup/dev-bypass?content=1`. Local data lives in `.cloudflare/state/`; delete that folder to start over.
+
+## Content model
+
+Defined in `seed/seed.json` and applied the first time the site starts with an empty database.
+
+| Collection | Shown on | Fields |
+| --- | --- | --- |
+| Athletes | `/athletes`, `/athletes/[slug]`, home | Name, headline, photo, career highlights, background, social links, sport, featured |
+| News | `/news`, `/news/[slug]`, home | Headline, image, summary, story, original source |
+| Brand Development | `/brand-development` | Name, role, image, about, website, video |
+| Partners | `/partners`, home | Name, logo |
+| Team | `/team` | Name, title, headshot, bio |
+| Pages | `/[slug]` | Title, content |
+
+The sample entries in the seed are copied word for word from the original site.
 
 ## Layout
 
@@ -22,7 +39,9 @@ npm run deploy     # build and deploy to Cloudflare (needs `wrangler login`)
 | `src/styles/global.css` | Tailwind import and brand tokens (colours, fonts) |
 | `src/assets/` | Images, optimised at build time |
 | `public/` | Files copied as-is (favicon, `_redirects`) |
-| `wrangler.jsonc` | Cloudflare Workers config |
+| `cloudflare.config.ts` | Cloudflare Worker, D1, R2 and cron config |
+| `src/worker.ts` | Worker entry point (EmDash scheduled publishing and co-editing) |
+| `seed/seed.json` | Content types and sample content |
 
 ## Brand
 
@@ -36,7 +55,9 @@ npm run deploy     # build and deploy to Cloudflare (needs `wrangler login`)
 
 ## Deploying on Cloudflare
 
-In the Cloudflare dashboard, go to Workers & Pages, choose Create, then import this GitHub repository. Use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. Every push to `main` then deploys, and other branches get preview URLs.
+Workers Builds settings: build command `npm run build`, deploy command `npx cf deploy --prebuilt`. The first deploy creates the `shadeglobal-site` D1 database and `shadeglobal-media` R2 bucket. Then visit `/_emdash/admin` to run the setup wizard and create the admin account (passkey).
+
+Importing content (including the WordPress import) needs the Workers Paid plan; the Free plan's 10 ms CPU limit is too low for media processing.
 
 ## Roadmap
 

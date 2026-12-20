@@ -1,0 +1,1770 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Shade Global",
+		"description": "Sports marketing and entertainment management",
+		"author": "Shade Global"
+	},
+	"settings": {
+		"title": "Shade Global",
+		"tagline": "Sports Marketing and Entertainment Management",
+		"social": {
+			"instagram": "https://www.instagram.com/shadeglobal/",
+			"twitter": "https://twitter.com/ShadeGlobal",
+			"facebook": "https://www.facebook.com/ShadeGlobal"
+		}
+	},
+	"collections": [
+		{
+			"slug": "athletes",
+			"label": "Athletes",
+			"labelSingular": "Athlete",
+			"icon": "users",
+			"sortOrder": 1,
+			"description": "Athletes and talent Shade Global represents.",
+			"supports": [
+				"drafts",
+				"revisions",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/athletes/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "headline",
+					"label": "Headline (e.g. Olympic champion, gymnastics)",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "photo",
+					"label": "Photo",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "highlights",
+					"label": "Career highlights",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 40,
+						"subFields": [
+							{
+								"slug": "item",
+								"label": "Highlight",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "bio",
+					"label": "Background",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "instagram",
+					"label": "Instagram link",
+					"type": "url"
+				},
+				{
+					"slug": "tiktok",
+					"label": "TikTok link",
+					"type": "url"
+				},
+				{
+					"slug": "x",
+					"label": "X (Twitter) link",
+					"type": "url"
+				},
+				{
+					"slug": "facebook",
+					"label": "Facebook link",
+					"type": "url"
+				},
+				{
+					"slug": "youtube",
+					"label": "YouTube link",
+					"type": "url"
+				},
+				{
+					"slug": "website",
+					"label": "Website",
+					"type": "url"
+				},
+				{
+					"slug": "featured",
+					"label": "Show on home page",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order on athletes page (lower first)",
+					"type": "integer",
+					"defaultValue": 100
+				}
+			]
+		},
+		{
+			"slug": "news",
+			"label": "News",
+			"labelSingular": "News post",
+			"icon": "newspaper",
+			"sortOrder": 2,
+			"description": "Press and announcements.",
+			"supports": [
+				"drafts",
+				"revisions",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/news/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Headline",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Image",
+					"type": "image"
+				},
+				{
+					"slug": "excerpt",
+					"label": "Summary (shown in lists)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Story",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "source",
+					"label": "Original source (e.g. Inside The Games)",
+					"type": "string"
+				},
+				{
+					"slug": "source_url",
+					"label": "Link to original story",
+					"type": "url"
+				}
+			]
+		},
+		{
+			"slug": "clients",
+			"label": "Brand Development",
+			"labelSingular": "Client",
+			"icon": "briefcase",
+			"sortOrder": 3,
+			"description": "Brand development and entertainment clients.",
+			"supports": [
+				"drafts",
+				"revisions",
+				"search"
+			],
+			"routable": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "role",
+					"label": "Role or description (e.g. Documentary Filmmaker)",
+					"type": "string"
+				},
+				{
+					"slug": "image",
+					"label": "Logo or portrait",
+					"type": "image"
+				},
+				{
+					"slug": "summary",
+					"label": "About",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "website",
+					"label": "Website",
+					"type": "url"
+				},
+				{
+					"slug": "video_url",
+					"label": "YouTube video link",
+					"type": "url"
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order (lower first)",
+					"type": "integer",
+					"defaultValue": 100
+				}
+			]
+		},
+		{
+			"slug": "partners",
+			"label": "Partners",
+			"labelSingular": "Partner",
+			"icon": "handshake",
+			"sortOrder": 4,
+			"description": "Sponsor and partner logos.",
+			"supports": [
+				"drafts"
+			],
+			"routable": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Company name",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "logo",
+					"label": "Logo",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "website",
+					"label": "Website",
+					"type": "url"
+				},
+				{
+					"slug": "category",
+					"label": "Type",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Brand",
+							"Sport governing body",
+							"Media",
+							"Nonprofit"
+						]
+					}
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order (lower first)",
+					"type": "integer",
+					"defaultValue": 100
+				}
+			]
+		},
+		{
+			"slug": "team",
+			"label": "Team",
+			"labelSingular": "Team member",
+			"icon": "user",
+			"sortOrder": 5,
+			"description": "People shown on the Meet the Team page.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"routable": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "role",
+					"label": "Title",
+					"type": "string"
+				},
+				{
+					"slug": "photo",
+					"label": "Headshot",
+					"type": "image"
+				},
+				{
+					"slug": "bio",
+					"label": "Bio",
+					"type": "portableText"
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order (lower first)",
+					"type": "integer",
+					"defaultValue": 100
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"icon": "file",
+			"sortOrder": 6,
+			"supports": [
+				"drafts",
+				"revisions",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "sport",
+			"label": "Sports",
+			"labelSingular": "Sport",
+			"hierarchical": false,
+			"collections": [
+				"athletes"
+			],
+			"terms": [
+				{
+					"slug": "gymnastics",
+					"label": "Gymnastics"
+				},
+				{
+					"slug": "figure-skating",
+					"label": "Figure Skating"
+				},
+				{
+					"slug": "climbing",
+					"label": "Climbing"
+				},
+				{
+					"slug": "track-and-field",
+					"label": "Track and Field"
+				},
+				{
+					"slug": "paralympics",
+					"label": "Paralympics"
+				},
+				{
+					"slug": "fencing",
+					"label": "Fencing"
+				},
+				{
+					"slug": "diving",
+					"label": "Diving"
+				},
+				{
+					"slug": "swimming",
+					"label": "Swimming"
+				},
+				{
+					"slug": "freestyle-skiing",
+					"label": "Freestyle Skiing"
+				},
+				{
+					"slug": "boxing",
+					"label": "Boxing"
+				},
+				{
+					"slug": "bobsled",
+					"label": "Bobsled"
+				},
+				{
+					"slug": "weightlifting",
+					"label": "Weightlifting"
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Main menu",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Meet the Team",
+					"url": "/team"
+				},
+				{
+					"type": "custom",
+					"label": "Our Athletes",
+					"url": "/athletes"
+				},
+				{
+					"type": "custom",
+					"label": "Recent News",
+					"url": "/news"
+				},
+				{
+					"type": "custom",
+					"label": "Brand Development",
+					"url": "/brand-development"
+				},
+				{
+					"type": "custom",
+					"label": "Partners",
+					"url": "/partners"
+				},
+				{
+					"type": "custom",
+					"label": "Contact Us",
+					"url": "/contact"
+				}
+			]
+		}
+	],
+	"content": {
+		"athletes": [
+			{
+				"id": "athlete-skye-blakely",
+				"slug": "skye-blakely",
+				"status": "published",
+				"data": {
+					"title": "Skye Blakely",
+					"headline": "Gymnast",
+					"photo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2026/10/14953.jpg?w=1600",
+							"alt": "Skye Blakely smiling in a Team USA leotard",
+							"filename": "14953.jpg"
+						}
+					},
+					"highlights": [
+						{
+							"item": "2026 World Championships: Gold (All-Around), Silver (Team), Bronze (Vault, Bars)"
+						},
+						{
+							"item": "2026 U.S. Classic: Gold (Bars and Beam)"
+						},
+						{
+							"item": "2025 World Championships Team"
+						},
+						{
+							"item": "2025 U.S. National Championships: Gold (Bars), Silver (Beam)"
+						},
+						{
+							"item": "2024 U.S. National Championships: Silver (All-Around, Vault), Bronze (Beam, Bars)"
+						},
+						{
+							"item": "2023 World Championships: Gold (Team)"
+						},
+						{
+							"item": "2023 U. S. National Championships: Silver (Vault, Bars, and Beam)"
+						},
+						{
+							"item": "2023 Winter Cup: Gold (Beam)"
+						},
+						{
+							"item": "2022 World Championships: Gold (Team)"
+						},
+						{
+							"item": "2022 Pan American Championships: Silver (Team), Bronze (All-Around, Floor)"
+						},
+						{
+							"item": "2022 Winter Cup: Silver (All-Around), Bronze (Beam)"
+						},
+						{
+							"item": "2021 Winter Cup: Gold (Beam)"
+						},
+						{
+							"item": "7-time National Team Member"
+						},
+						{
+							"item": "2019 Junior World Championships: Bronze (Team)"
+						}
+					],
+					"bio": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Skye has numerous accolades and earned the title of 3x World Champion and is the 2026 World All-Around Champion. Her journey is nothing short of remarkable and marked with perseverance, commitment, and hard work."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "She is training towards the Los Angeles Olympic Games after an untimely injury at the Olympic Trials forced her to withdraw from training towards the Paris Olympic Games. Since then, she has been a standout star at The University of Florida where she has earned with many All-American honors, multiple perfect 10’s, and helped lead the team to a 2026 SEC Championship all by her Sophomore year. Most recently, she stamped her name in history by winning the World Championship All-Around title alongside Bronze on both Vault and Uneven Bars and leading Team USA to a Team Silver."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s2",
+									"text": "She also hopes to make a lasting impact in the sport of gymnastics that transcends her accolades and emphasizes the importance of teamwork, discipline, and dedication. She is part of the Florida Victorious group that allows her to stay connected and volunteer within her community."
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"featured": true,
+					"sort_order": 1
+				},
+				"taxonomies": {
+					"sport": [
+						"gymnastics"
+					]
+				}
+			},
+			{
+				"id": "athlete-ilia-malinin",
+				"slug": "ilia-malinin",
+				"status": "published",
+				"data": {
+					"title": "Ilia Malinin",
+					"headline": "Figure Skating",
+					"photo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2026/08/gettyimages-2260593375.jpeg?w=1600",
+							"alt": "Ilia Malinin skating in competition",
+							"filename": "gettyimages-2260593375.jpeg"
+						}
+					},
+					"highlights": [
+						{
+							"item": "Guiness Book of World Record Holder for landing the first quadruple axel"
+						},
+						{
+							"item": "2026 NHK Champion"
+						},
+						{
+							"item": "2026 World Champion"
+						},
+						{
+							"item": "2026 Olympic Champion- Team"
+						},
+						{
+							"item": "2026 U.S. National Champion"
+						},
+						{
+							"item": "2025 Grand Prix De France: Gold"
+						},
+						{
+							"item": "2025 Lombardia Trophy: Gold"
+						},
+						{
+							"item": "2025 World Champion"
+						},
+						{
+							"item": "2025 U.S National Champion"
+						},
+						{
+							"item": "3-time Skate America Champion (only the 4th skater to do so)"
+						},
+						{
+							"item": "2024 World Championships: Gold"
+						},
+						{
+							"item": "2024 CS Lombardia Trophy: Gold"
+						},
+						{
+							"item": "2024 Grand Prix Final: Gold"
+						},
+						{
+							"item": "2024 U.S. National Champion"
+						},
+						{
+							"item": "2023 World Championships: Bronze"
+						},
+						{
+							"item": "2023 Grand Prix Final: Bronze"
+						},
+						{
+							"item": "2023 U.S. National Champion"
+						},
+						{
+							"item": "2023 World Team Trophy: Gold"
+						},
+						{
+							"item": "2022 U.S. National Championships: Silver"
+						},
+						{
+							"item": "2022 World Junior Championships: Gold"
+						}
+					],
+					"bio": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Malinin is the first and only skater to land a fully rotated quadruple Axel, widely regarded as the hardest jump in figure skating, in international competition. This also gave him the title Guiness World record-holder in 2022. Most recently, he posted his personal best short program score to take home his third straight World Championship title."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "Born in the U.S. with both parents being Olympic and Uzbekistan National Champion figure skaters, Ilia has skating in his blood. He is fluent in both Russian and English."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s2",
+									"text": "He was named to Time magazine’s Time100 Next List of emerging leaders from around the world who are shaping the future and defining the next generation of leadership. He helped Team USA bring home the Team Gold at the 2026 Winter Olympics. At the Milan Cortina Olympics he became a household name not only for his skating, but also his class and sportsmanship. Because of this, he was awarded the 2026 Fair Play Award that recognizes acts of sportsmanship, integrity, and solidarity witnessed during the Olympic Games."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b3",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s3",
+									"text": "When not on the ice, Ilia is passionate about fashion, skin and haircare, skateboarding, and shows off his Fortnite skills on his Twitch account."
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"instagram": "https://www.instagram.com/ilia_quadg0d_malinin/",
+					"tiktok": "https://www.tiktok.com/@ilia_quadg0d_malinin",
+					"featured": true,
+					"sort_order": 2
+				},
+				"taxonomies": {
+					"sport": [
+						"figure-skating"
+					]
+				}
+			},
+			{
+				"id": "athlete-laurie-hernandez",
+				"slug": "laurie-hernandez",
+				"status": "published",
+				"data": {
+					"title": "Laurie Hernandez",
+					"headline": "Gymnast & Actress",
+					"photo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2025/07/drury_hernandezmedals-3.jpg?w=1600",
+							"alt": "Laurie Hernandez holding her Olympic medals",
+							"filename": "drury_hernandezmedals-3.jpg"
+						}
+					},
+					"highlights": [
+						{
+							"item": "Spelling Bee on Off-Broadway"
+						},
+						{
+							"item": "&Juliet on Broadway"
+						},
+						{
+							"item": "Gymnastics Analyst with NBC for 2020 and 2024 Olympic Games"
+						},
+						{
+							"item": "2-time New York Times Best Selling Author"
+						},
+						{
+							"item": "“Dancing with the Stars” Live! Tour"
+						},
+						{
+							"item": "“Dancing with the Stars” Season 23 Champion"
+						},
+						{
+							"item": "2016 Kellogg’s Tour of Gymnastics Champions"
+						},
+						{
+							"item": "2016 Rio Olympic Games: Team Gold; Beam Silver"
+						},
+						{
+							"item": "2016 U.S. Olympic Trials: All-Around Silver; Beam Gold; Floor Bronze"
+						},
+						{
+							"item": "2016 National Championships: All-Around Bronze; Floor Bronze; Beam Bronze; Uneven Bar Bronze"
+						},
+						{
+							"item": "New Jersey Hall of Fame Inductee"
+						},
+						{
+							"item": "Nickelodeon Kids Choice Sports Biggest Kid & Favorite Newcomer"
+						},
+						{
+							"item": "ESPY & Teen Choice Awards Nominee"
+						},
+						{
+							"item": "2023 UNICEF Global Ambassador"
+						},
+						{
+							"item": "2020 Roberto Clemente Award for Sports Excellence (Unidos)"
+						},
+						{
+							"item": "2019 New Jersey Hall of Fame Inductee"
+						},
+						{
+							"item": "2018 Nickelodeon Kids Choice Sports Biggest Kid"
+						},
+						{
+							"item": "2017 Nickelodeon Kids Choice Sports Favorite Newcomer"
+						},
+						{
+							"item": "2017 ESPY Nominee"
+						},
+						{
+							"item": "2017 Teen Choice Awards Nominee"
+						},
+						{
+							"item": "2017 Sullivan Award Finalist"
+						},
+						{
+							"item": "2017 Jefferson Award Winner"
+						},
+						{
+							"item": "2017 Hispanicize Award Winner"
+						},
+						{
+							"item": "2017 USA Gymnastic Hall of Fame Inductee"
+						}
+					],
+					"bio": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Since bringing home the Gold and Silver medals at the Rio Olympic Games, Laurie has gone on to win the coveted Mirror ball trophy on “Dancing with the Stars” Season 23. She is a 2x NYT Best Selling Author while serving as a Literacy Champion to promote readership as a path to leadership, and Mattel created a Laurie Hernandez “Shero” Barbie to honor her."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "She is a second generation American making her the first U.S. born Latina to make the U.S. team since 1984. Laurie was also the gymnastics analyst for NBC for the Tokyo 2020 Olympic Games and the Paris 2024 Olympic Games. Her live commentary at the Paris Games garnered her rapturous praise from the entertainment community and viewers."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s2",
+									"text": "Laurie is a graduate of NYU’s Tisch School of Arts, where she studied drama with a minor in creative writing. She made her Broadway debut in &Juliet and is now in The 25th Annual Putnam County Spelling Bee. A national speaker and passionate advocate for mental health and children’s rights, Laurie was named a UNICEF USA Ambassador in 2023."
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"instagram": "https://www.instagram.com/lauriehernandez/",
+					"x": "https://twitter.com/LaurieHernandez",
+					"facebook": "https://www.facebook.com/LaurieHernandezUSA",
+					"tiktok": "https://www.tiktok.com/@lauriehernandez_",
+					"featured": true,
+					"sort_order": 3
+				},
+				"taxonomies": {
+					"sport": [
+						"gymnastics"
+					]
+				}
+			},
+			{
+				"id": "athlete-tatyana-mcfadden",
+				"slug": "tatyana-mcfadden",
+				"status": "published",
+				"data": {
+					"title": "Tatyana McFadden",
+					"headline": "Paralympic Track and Field, Nordic Skiing, and Marathoner",
+					"photo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2026/08/img_2963.jpg?w=1600",
+							"alt": "Tatyana McFadden in her racing wheelchair",
+							"filename": "img_2963.jpg"
+						}
+					},
+					"highlights": [
+						{
+							"item": "Most decorated Paralympic Track and Field Athlete of all time"
+						},
+						{
+							"item": "22-time Paralympic Medalist"
+						},
+						{
+							"item": "20-time World Championship medalist"
+						},
+						{
+							"item": "5x New York City Marathon- Gold"
+						},
+						{
+							"item": "9x Chicago Marathon – Gold"
+						},
+						{
+							"item": "3x Boston Marathon – Gold"
+						},
+						{
+							"item": "2x London Marathon – Bronze"
+						},
+						{
+							"item": "2x Chicago Marathon – Silver"
+						},
+						{
+							"item": "2x London Marathon – Silver"
+						},
+						{
+							"item": "2x Boston Marathon – Silver"
+						},
+						{
+							"item": "2018 Tokyo Marathon – Silver"
+						},
+						{
+							"item": "4x New York City Marathon – Silver"
+						},
+						{
+							"item": "2016 Rio Paralympics: 400m, 800m, 1,500m, 5000m-Gold; 100m, marathon-Silver"
+						},
+						{
+							"item": "2016 Marathon ‘Grand Slam’ Winner- London, Boston, Chicago, New York"
+						},
+						{
+							"item": "2015 Marathon ‘Grand Slam’ Winner- London, Boston, Chicago, New York"
+						},
+						{
+							"item": "2015 U.S. Nationals: 400m, 1500m – Gold"
+						},
+						{
+							"item": "2014 Sochi Paralympics: Cross Country 1k, Nordic Ski- Silver"
+						},
+						{
+							"item": "2014 Marathon ‘Grand Slam’ Winner – London, Boston, Chicago, New York"
+						},
+						{
+							"item": "2014 U.S. Nationals: 1500m, 5000m- Gold"
+						},
+						{
+							"item": "2013 World IPC: 100m, 200m, 400m, 800m, 1500m, 5000m- Gold"
+						},
+						{
+							"item": "2013 Marathon ‘Grand Slam’ Winner- London, Boston, Chicago, New York"
+						},
+						{
+							"item": "2012 London Paralympics: 400m, 800m, 1500m- Gold; 100m- Bronze"
+						},
+						{
+							"item": "2011 World Championships: 200m, 400m, 800m, 1500m- Gold"
+						},
+						{
+							"item": "2008 Beijing Paralympics: 200m, 400m, 800m- Silver; 4x100m-Bronze"
+						},
+						{
+							"item": "2004 Athens Paralympics: 100m- Silver; 200m- Bronze"
+						}
+					],
+					"bio": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Winning 22 Paralympic medals, 17 World medals, and countless major marathons is no easy feat, especially when you are facing such an adversity like Tatyana McFadden. Tatyana was born with spina bifida, a hole in her spine, and spent the first six years of her life in a Russian orphanage. Being paralyzed from the waist down, having no wheelchair access, and learning to walk on her hands would lead her down a path that she could have never dreamed of… and she’s not done yet."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "In 1994 on a work-related trip to Russia, then Commissioner of Disabilities for the U.S. Department of Health, Deborah McFadden, met Tatyana while visiting her orphanage. Deborah immediately felt an unexplainable connection and adopted Tatyana, knowing that she could give her a better life."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s2",
+									"text": "Once in the United States, Tatyana enrolled in various sports groups with hopes to build her strength that was lacking after the poor healthcare at the orphanage. This is where she fell in love with wheelchair racing."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b3",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s3",
+									"text": "At 15, Tatyana made her first appearance in the 2004 Athens Paralympic Games, bringing home two medals and was hungry for more. She continued on to the 2008 Paralympics in Beijing adding four medals, and onto the 2012 London Games where she collected another four medals, three of them being gold. At the 2013 World Championships, she made history becoming the first athlete to win six gold medals at the same competition."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s4",
+									"text": "Tatyana wanted to challenge herself even more and entered the professional marathon circuit in 2009, winning the Chicago Marathon. In 2013, she was the first man or woman, able-bodied or disabled, to win the Grand Slam (Boston, London, Chicago, and New York Marathons in the same year). In 2014, 2015, and 2016 she repeated this remarkable achievement. She has won 24 World Major Marathons"
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b5",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s5",
+									"text": "She made her Winter Paralympic debut in the 2014 Sochi Games with less than a year of on-snow training for cross country ski racing. This is where she earned the 11th Paralympic medal of her career, a silver. In 2016, she again made the USA team for the Rio games and came home with 4 gold and 2 silver medals."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b6",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s6",
+									"text": "She has since graduated from the University of Illinois with a degree in Human Development and Family Studies, and a Master’s Degree in Spring of 2019. When she is not training for one of her many athletic sports, she loves working as a national advocate for healthy lifestyle through sports and nutrition, mentoring youth in her community, executive producing BAFTA-nominated film Rising Phoenix, and is also a lifetime member of the Girl Scouts."
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"instagram": "https://www.instagram.com/tatyanamcfaddenusa/",
+					"facebook": "https://www.facebook.com/ParalympianTatyanaMcFadden",
+					"website": "https://www.tatyanamcfadden.com",
+					"featured": true,
+					"sort_order": 4
+				},
+				"taxonomies": {
+					"sport": [
+						"track-and-field",
+						"paralympics"
+					]
+				}
+			},
+			{
+				"id": "athlete-colin-duffy",
+				"slug": "colin-duffy",
+				"status": "published",
+				"data": {
+					"title": "Colin Duffy",
+					"headline": "Climbing",
+					"photo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2026/08/img_3658-edited.jpg?w=1600",
+							"alt": "Colin Duffy climbing an overhanging rock face",
+							"filename": "img_3658-edited.jpg"
+						}
+					},
+					"highlights": [
+						{
+							"item": "2026 Madrid World Cup- Silver (Boulder)"
+						},
+						{
+							"item": "2024 Paris Olympics- 4th place (Combined B&L)"
+						},
+						{
+							"item": "2024 IFSC Chamonix World Cup- 1st (Lead)"
+						},
+						{
+							"item": "2023 World Championships- 2nd (Combined B&L)"
+						},
+						{
+							"item": "2022 IFSC Innsbruck World Cup- 1st (Lead)"
+						},
+						{
+							"item": "2022 IFSC Innsbruck World Cup – 1st (Boulder)"
+						},
+						{
+							"item": "2022 IFSC Villars World Cup- 3rd (Lead)"
+						},
+						{
+							"item": "2021 Olympic Sport Climbing Finalist – 7th Place"
+						},
+						{
+							"item": "2021 Bronze in IFSC Climbing World Cup – Villars (Lead)"
+						},
+						{
+							"item": "2021 USAC Boulder Championships – 1st"
+						},
+						{
+							"item": "Youngest climber to qualify for 2021 Tokyo Olympic Games"
+						},
+						{
+							"item": "2020 IFSC Pan-American Championships, 1st"
+						},
+						{
+							"item": "2020 USAC Open Combined National Championships- 2nd"
+						},
+						{
+							"item": "10-time Youth National Champion"
+						},
+						{
+							"item": "2019 IFSC Youth A World Championships, 2nd (lead)"
+						},
+						{
+							"item": "2018 IFSC Youth B World Championships, 1st (lead)"
+						},
+						{
+							"item": "2017 IFSC Youth B World Championships, 1st (lead)"
+						},
+						{
+							"item": "2017 IFSC Youth Pan American Championships- 2nd (lead); 3rd (combined)"
+						},
+						{
+							"item": "2016 Colorado Mountain Young Climber of the Year Award"
+						},
+						{
+							"item": "2016 Sports Illustrated, Faces in the Crowd"
+						}
+					],
+					"bio": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Colin Duffy made history by winning both bouldering and lead Gold at the same World Cup series which had never been done before. Most recently, he made history again by becoming the first 2-time U.S. Climbing Olympian when he brought home the Silver medal at World Championships and secured his spot at the Paris Olympic Games. In Paris, Colin finished 4th in the combined final."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "Colin was the youngest member of the USA Climbing team that competed in Tokyo for the 2020 Olympic Games. He clinched his spot on the team, and in the history books, in March 2020 for the sports debut in the Olympics. He started climbing when he was just five years old at ABC Kids Climbing in Boulder, CO, where he still trains today."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s2",
+									"text": "Not only is Colin known in the competition climbing world, he has made a name for himself as he conquered some of the most impressive outdoor climbs at the Red River Gorge and Hurricane, Utah in just a few days."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b3",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s3",
+									"text": "Outside of sport, Colin is a Junior at the University of Boulder, where he is majoring in Applied Math. He also enjoys working puzzles and Rubik’s cubes. His family works closely with the Denver Rescue Mission and the Denver Food Bank. Colin has helped rebuild local climbing trails and looks to expand his efforts on causes that preserve and maintain climbing and hiking trails."
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"instagram": "https://www.instagram.com/colinclimbs/",
+					"youtube": "https://www.youtube.com/@colinduffy5815",
+					"featured": false,
+					"sort_order": 5
+				},
+				"taxonomies": {
+					"sport": [
+						"climbing"
+					]
+				}
+			}
+		],
+		"news": [
+			{
+				"id": "news-worlds-team",
+				"slug": "shane-wiskus-and-skye-blakely-named-to-world-championships-team",
+				"status": "published",
+				"data": {
+					"title": "Shane Wiskus and Skye Blakely named to World Championships Team!",
+					"featured_image": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2026/10/img_1927.jpg?w=1600",
+							"alt": "Shane Wiskus and Skye Blakely World Championships team announcement",
+							"filename": "img_1927.jpg"
+						}
+					}
+				}
+			},
+			{
+				"id": "news-malinin-fair-play",
+				"slug": "malinins-olympic-gesture-earns-him-fair-play-award",
+				"status": "published",
+				"data": {
+					"title": "Malinin’s Olympic gesture earns him Fair Play award",
+					"featured_image": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2026/10/img_1925-1.jpg?w=1600",
+							"alt": "Ilia Malinin congratulates Mikhail Shaidorov on the Milano Cortina 2026 podium",
+							"filename": "img_1925-1.jpg"
+						}
+					},
+					"excerpt": "The American figure skater and three-time world champion received the Milano Cortina 2026 recognition for his sportsmanship during the competition, after immediately congratulating the gold medallist despite dramatically falling in the free skate.",
+					"source": "Inside The Games",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "The American figure skater and three-time world champion received the Milano Cortina 2026 recognition for his sportsmanship during the competition, after immediately congratulating the gold medallist despite dramatically falling in the free skate."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "At 21, Ilia Malinin was the bookmakers’ favourite to win gold in the men’s event, having remained unbeaten for more than two years. Making his Olympic debut, he appeared to be on course for victory after leading the short programme. However, a fall during his free skate ultimately left him outside the medal positions."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s2",
+									"text": "The result came as a shock to the skating world and was a devastating disappointment for Malinin himself. Nevertheless, he did not hesitate to go straight to Mikhail Shaidorov and congratulate the Kazakh skater on his victory. Shaidorov’s performance secured Kazakhstan’s first-ever Olympic gold medal in figure skating."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b3",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s3",
+									"text": "The gesture captured the world’s attention, and Malinin was immediately nominated for the Milano Cortina 2026 Fair Play award, which was delivered Sunday in Switzerland. The public vote and the jury’s decision were decisive. Among the six nominees, the American was chosen following record-breaking fan engagement, andnamed the winner at the World Fair Play awards ceremony organised by the International Fair Play Committee, held at the Olympic Museum in Lausanne."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s4",
+									"text": "“Congratulating Mikhail wasn’t about the results; it was about the journey we share as athletes. Knowing that fans around the world connected with that moment means more to me than any medal,” Malinin said and he was the most dominant figure skater of his generation, renowned for his extraordinary technical ability."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b5",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s5",
+									"text": "He arrived at the Games having won 12 consecutive international competitions and he was also the first skater to land a quadruple Axel in international competition, a jump requiring four and a half rotations in the air and considered one of the most difficult elements in figure skating."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b6",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s6",
+									"text": "His achievements since 2023 had established him as the leading contender ahead of his main rivals. In the Olympic final, however, the pressure and technical mistakes took their toll. Malinin failed to land several of his planned quadruple jumps and finished eighth, while Shaidorov seized his opportunity to claim gold."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b7",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s7",
+									"text": "Malinin and Shaidorov have known each other for years through their long competitive careers. For the Kazakh skater, their relationship has developed into one of ‘friendship and mutual respect’."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b8",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s8",
+									"text": "They first competed against each other in the junior ranks in 2019 and have remained rivals for medals at major international competitions ever since. During the award ceremony, International Olympic Committee President Kirsty Coventry praised Malinin’s gesture."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b9",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s9",
+									"text": "“Fair play is the essence of the Olympic Movement. Ilia’’ actions reminded us all that excellence is not measured solely by standing on the podium, but also by the respect and solidarity we show our competitors in their most difficult moments”, she said."
+								}
+							],
+							"markDefs": []
+						}
+					]
+				}
+			},
+			{
+				"id": "news-skye-world-aa",
+				"slug": "skye-blakely-is-the-world-all-around-champion",
+				"status": "published",
+				"data": {
+					"title": "Skye Blakely is the World All-Around Champion!",
+					"featured_image": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2026/10/copy-of-blue-white-vintage-beach-summer-trading-hours-instagram-post-1.png?w=1600",
+							"alt": "Skye Blakely World All-Around Champion graphic",
+							"filename": "copy-of-blue-white-vintage-beach-summer-trading-hours-instagram-post-1.png"
+						}
+					}
+				}
+			}
+		],
+		"clients": [
+			{
+				"id": "client-ken-burns",
+				"slug": "ken-burns",
+				"status": "published",
+				"data": {
+					"title": "Ken Burns",
+					"image": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2021/07/screenshot-2021-07-01-at-21.59.52.png?w=1600",
+							"alt": "Ken Burns",
+							"filename": "screenshot-2021-07-01-at-21.59.52.png"
+						}
+					},
+					"summary": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Ken Burns is an American director and producer of documentary films, known for his style of using archival footage and photographs. Shade Global worked with Burns on a series of films, most notably promoting on one of his mostly widely known documentaries, Baseball (1994). Burns’ documentaries have been nominated for two Academy Awards and have won 15 Emmy Awards, among numerous other honours."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "BASEBALL is a nine-part series that examines nearly 200 years of American history through the prism of our national pastime. Americans have played baseball in some since the early 19th century—while they conquered a continent, warred with one another and with enemies abroad, and struggled over labor, civil rights and the meaning of freedom. At the game’s heart lie mythic contradictions: it is a pastoral game that was actually born in crowded cities;it is an exhilarating democratic sport that tolerates cheating—and has excluded as many as it has embraced; a profoundly conservative game that has sometimes managed to be years ahead of its time."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s2",
+									"text": "The series celebrates the achievements of dozens of memorable Americans who through baseball became national icons—including Babe Ruth, Ted Williams, Sandy Koufax, Satchel Paige, Joe DiMaggio, Christy Mathewson, Willie Mays, Hank Aaron, Hank Greenberg, Shoeless Joe Jackson and Jackie Robinson. It also follows the fortunes of two of the most beloved teams; the Brooklyn Dodgers and the Boston Red Sox. Still, the series is much more than an accounting of games won and lost, teams rising and falling, rookies arriving and veterans saying farewell; it celebrates the extraordinary stars of the Negro Leagues, the pioneers who paved the way for integration of the national pastime and ultimately, America at large. The story of baseball is fundamentally the story of race in America. But it is also the story of the transformation of millions of immigrants from everywhere into new generations of Americans; of the rise and fall of great American cities; of fathers and sons and of mothers and daughters; and of our insatiable need for heroes. It is an integral and compelling manifestation of the American experience itself."
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"sort_order": 1,
+					"role": "Documentary Filmmaker"
+				}
+			},
+			{
+				"id": "client-varsity",
+				"slug": "varsity-brands",
+				"status": "published",
+				"data": {
+					"title": "Varsity Brands",
+					"image": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2021/03/1.jpeg?w=1600",
+							"alt": "Varsity Brands logo",
+							"filename": "1.jpeg"
+						}
+					},
+					"summary": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "With a mission to inspire achievement and create memorable experiences for young people, Varsity Brands elevates student involvement, promotes participation and celebrates accomplishment through three unique but interrelated businesses: Herff Jones, A Varsity Achievement Brand, BSN SPORTS, a Varsity Sport Brand, and Varsity Spirit. Together, these assets promote individual, school and community pride through their customizable products and programs to elementary and middle schools, high schools, and colleges and universities, as well as church organizations, professional and collegiate sports team and corporations. Shade Global advised and oversaw Varsity Brands’ Public Relations and developed Sponsorship opportunities over the past twelve years."
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"sort_order": 2
+				}
+			},
+			{
+				"id": "client-pwhpa",
+				"slug": "pwhpa",
+				"status": "published",
+				"data": {
+					"title": "Professional Women’s Hockey Players Association",
+					"image": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2021/05/unknown.png?w=1600",
+							"alt": "PWHPA logo",
+							"filename": "unknown.png"
+						}
+					},
+					"summary": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "The Professional Women’s Hockey Players Association (PWHPA) is a platform for the top female hockey talent in the world, including Hockey Canada and USA Hockey National Team players. With a unified mission to secure a viable professional league with livable wages, enhanced marketing, media infrastructure, and access to high-level training facilities, more than 200 players came together in 2019 to complete their first season. Shade Global assisted with Sponsorship and Licensing opportunities."
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"sort_order": 3
+				}
+			}
+		],
+		"partners": [
+			{
+				"id": "partner-0",
+				"slug": "nike",
+				"status": "published",
+				"data": {
+					"title": "Nike",
+					"logo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2019/05/nike-inc.-logo.jpg?w=800",
+							"alt": "Nike logo",
+							"filename": "nike-inc.-logo.jpg"
+						}
+					},
+					"sort_order": 1
+				}
+			},
+			{
+				"id": "partner-1",
+				"slug": "bmw",
+				"status": "published",
+				"data": {
+					"title": "BMW",
+					"logo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2019/05/bmw.png?w=800",
+							"alt": "BMW logo",
+							"filename": "bmw.png"
+						}
+					},
+					"sort_order": 2
+				}
+			},
+			{
+				"id": "partner-2",
+				"slug": "coca-cola",
+				"status": "published",
+				"data": {
+					"title": "Coca-Cola",
+					"logo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2019/05/coca-cola-logo-56985c1769-seeklogo.com_.png?w=800",
+							"alt": "Coca-Cola logo",
+							"filename": "coca-cola-logo-56985c1769-seeklogo.com_.png"
+						}
+					},
+					"sort_order": 3
+				}
+			},
+			{
+				"id": "partner-3",
+				"slug": "nbc",
+				"status": "published",
+				"data": {
+					"title": "NBC",
+					"logo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2021/03/nbc_logo_og.jpg?w=800",
+							"alt": "NBC logo",
+							"filename": "nbc_logo_og.jpg"
+						}
+					},
+					"sort_order": 4
+				}
+			},
+			{
+				"id": "partner-4",
+				"slug": "usa-gymnastics",
+				"status": "published",
+				"data": {
+					"title": "USA Gymnastics",
+					"logo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2019/05/1170px-usa_gymnastics_logo.svg_.png?w=800",
+							"alt": "USA Gymnastics logo",
+							"filename": "1170px-usa_gymnastics_logo.svg_.png"
+						}
+					},
+					"sort_order": 5
+				}
+			},
+			{
+				"id": "partner-5",
+				"slug": "us-figure-skating",
+				"status": "published",
+				"data": {
+					"title": "U.S. Figure Skating",
+					"logo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2019/05/usfsvertcolor.jpg?w=800",
+							"alt": "U.S. Figure Skating logo",
+							"filename": "usfsvertcolor.jpg"
+						}
+					},
+					"sort_order": 6
+				}
+			},
+			{
+				"id": "partner-6",
+				"slug": "unicef",
+				"status": "published",
+				"data": {
+					"title": "UNICEF",
+					"logo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2019/05/unicef-logo-vector.png?w=800",
+							"alt": "UNICEF logo",
+							"filename": "unicef-logo-vector.png"
+						}
+					},
+					"sort_order": 7
+				}
+			},
+			{
+				"id": "partner-7",
+				"slug": "speedo",
+				"status": "published",
+				"data": {
+					"title": "Speedo",
+					"logo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2019/05/speedo-eps-vector-logo.png?w=800",
+							"alt": "Speedo logo",
+							"filename": "speedo-eps-vector-logo.png"
+						}
+					},
+					"sort_order": 8
+				}
+			}
+		],
+		"team": [
+			{
+				"id": "team-sheryl",
+				"slug": "sheryl-shade",
+				"status": "published",
+				"data": {
+					"title": "Sheryl Shade",
+					"role": "Founder",
+					"photo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2014/10/sheryl-shade.jpg?w=1600",
+							"alt": "Sheryl Shade",
+							"filename": "sheryl-shade.jpg"
+						}
+					},
+					"bio": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Sheryl Shade is the Principal of Shade Global, a strategic brand marketing and consulting firm, based in New York and Florida. The company specializes in brand advocacy, representation and franchise management for a broad range of clients including Olympic athletes, documentary filmmakers, media organizations, consumer product companies and public institutions. The company is recognized for its sustained ability to maintain long-term, dynamic relationships with clients, sponsors and media."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "Sheryl has represented the top athletes in several sports who have devoted themselves to Olympic excellence and continued personal development, including Paul Hamm, Tara Lipinski, Shannon Miller, Mia Hamm, Ilia Malinin, Tatyana McFadden, Shawn Johnson, Nastia Liukin, David Boudia, Angela Ruggiero, Daryl Homer, Nick Goepper, and Laurie Hernandez, amongst others."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s2",
+									"text": "In the field of public television, she has coordinated marketing, sponsorship and licensing for documentary filmmakers Ken Burns (Civil War, Baseball, Jazz), Ric Burns (New York, Donner Party, Coney Island), and other broadcast and cable properties. Sheryl received industry wide recognition for the integration of the assets of General Motors, PBS and Ken Burns’ Florentine Films in the successful marketing, merchandising and outreach of the documentary series Baseball."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b3",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s3",
+									"text": "Prior to founding Shade Global, Sheryl served in executive marketing capacities, including her role as VP of Strategic Alliances and National Promotions at Walt Disney Pictures, focused on the development, management and evaluation of strategic alliances, which followed her tenure as Vice President of Worldwide Advertising at Hawaiian Tropic."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s4",
+									"text": "Sheryl endeavors to practice grace under pressure in the representation and brand franchise management of her clients. The supreme challenges came in managing Paul Hamm in his successful defense of his Olympic Gold Medal, her handling of Shawn Johnson’s stalker case and counseling clients who have had personal dramas splayed across the media."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b5",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s5",
+									"text": "Sheryl has completed five marathons and now runs in moderation. The author of two books published by Rutledge Hill Press: As A Lady Would Say and A Lady at the Table, Sheryl loves to write recreationally. Her daughter, Shade Mazer, is a proud graduate of Choate Rosemary Hall, currently attends the University of St Andrews in Scotland, and aspires to be a female corporate leader."
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"sort_order": 1
+				}
+			},
+			{
+				"id": "team-shannon",
+				"slug": "shannon-jahner",
+				"status": "published",
+				"data": {
+					"title": "Shannon Jahner",
+					"role": "Marketing Director",
+					"photo": {
+						"$media": {
+							"url": "https://shadeglobal.com/wp-content/uploads/2014/10/shannon-headshot.jpeg?w=1600",
+							"alt": "Shannon Jahner",
+							"filename": "shannon-headshot.jpeg"
+						}
+					},
+					"bio": [
+						{
+							"_type": "block",
+							"_key": "b0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Shannon joined Shade Global in 2014 and is based in Mobile, Alabama. She leads marketing strategy for brand partnerships and oversees the development and execution of integrated campaigns. She drives social media collaborations, working closely with talent and brands to create authentic, results-driven partnerships that align with long-term brand objectives."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "A graduate of the University of Alabama and former varsity cheerleader, Shannon served as a university ambassador, representing the institution at community and charitable initiatives, alumni engagements, and athletic events. Her early career experiences laid the foundation for her relationship-driven approach and passion for brand partnerships."
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"_key": "b2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s2",
+									"text": "Shannon currently serves on the Regional Council for the Make-A-Wish Alabama Foundation and remains actively involved in philanthropic efforts throughout her community. Outside of work, she enjoys traveling and attending sporting events across the country. As a proud mother of two, Shannon embraces this new chapter with the same energy, dedication, and enthusiasm that define her professional life."
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"sort_order": 2
+				}
+			}
+		]
+	}
+}

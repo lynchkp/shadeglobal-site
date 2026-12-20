@@ -1,0 +1,13 @@
+---
+import { Image } from 'emdash/ui';
+interface Props { athlete: any }
+const { athlete } = Astro.props;
+const sports: { label: string }[] = athlete.data.terms?.sport ?? [];
+---
+<a href={`/athletes/${athlete.id}`} class="group block text-ink no-underline hover:no-underline">
+  <div class="aspect-[4/5] overflow-hidden rounded-sm bg-neutral-100">
+    <Image image={athlete.data.photo} width={600} class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+  </div>
+  {sports.length > 0 && <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-brand-cyan-ink">{sports.map((s) => s.label).join(' · ')}</p>}
+  <h3 class="mt-1 text-2xl font-light">{athlete.data.title}</h3>
+</a>

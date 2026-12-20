@@ -1,0 +1,19 @@
+---
+import { getEmDashEntry } from 'emdash';
+import { PortableText } from 'emdash/ui';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const { slug } = Astro.params;
+if (!slug) return Astro.rewrite('/404');
+const { entry: page, cacheHint } = await getEmDashEntry('pages', slug);
+if (!page) return Astro.rewrite('/404');
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const d = page.data as any;
+---
+<Base title={d.title} content={{ collection: 'pages', id: d.id, slug }}>
+  <PageHeader title={d.title} />
+  <div {...page.edit.content} class="rich mx-auto max-w-3xl space-y-5 px-6 py-16 text-lg leading-relaxed text-ink/85">
+    <PortableText value={d.content} />
+  </div>
+</Base>

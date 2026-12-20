@@ -1,0 +1,59 @@
+---
+import { getEmDashEntry } from 'emdash';
+import { Image, PortableText } from 'emdash/ui';
+import Base from '../../layouts/Base.astro';
+import { plainText } from '../../lib/cms';
+
+const { slug } = Astro.params;
+if (!slug) return Astro.rewrite('/404');
+const { entry: athlete, cacheHint } = await getEmDashEntry('athletes', slug);
+if (!athlete) return Astro.rewrite('/404');
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const d = athlete.data as any;
+const sports: { label: string; slug: string }[] = d.terms?.sport ?? [];
+const socials = [
+  ['Instagram', d.instagram], ['TikTok', d.tiktok], ['X', d.x], ['Facebook', d.facebook], ['YouTube', d.youtube], ['Website', d.website],
+].filter(([, url]) => url) as [string, string][];
+---
+<Base title={d.title} description={d.headline ?? plainText(d.bio)} image={d.photo?.src} content={{ collection: 'athletes', id: d.id, slug }}>
+  <article class="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[2fr_3fr] md:gap-16 md:py-24">
+    <div {...athlete.edit.photo} class="md:sticky md:top-28 md:self-start">
+      <Image image={d.photo} width={900} priority class="aspect-[4/5] w-full rounded-sm object-cover" />
+    </div>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-brand-cyan-ink">
+        {sports.map((s, i) => <>{i > 0 && ' · '}<a href={`/athletes?sport=${s.slug}`}>{s.label}</a></>)}
+      </p>
+      <h1 {...athlete.edit.title} class="mt-2 text-5xl md:text-6xl">{d.title}</h1>
+      {d.headline && <p {...athlete.edit.headline} class="mt-4 text-xl text-ink/70">{d.headline}</p>}
+
+      {d.highlights?.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-2xl">Career Highlights</h2>
+          <ul class="mt-5 divide-y divide-black/5 border-y border-black/5">
+            {d.highlights.map((h: any) => <li class="py-3 text-ink/85">{h.item}</li>)}
+          </ul>
+        </section>
+      )}
+
+      {d.bio?.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-2xl">Background</h2>
+          <div {...athlete.edit.bio} class="rich mt-5 space-y-5 leading-relaxed text-ink/80">
+            <PortableText value={d.bio} />
+          </div>
+        </section>
+      )}
+
+      {socials.length > 0 && (
+        <ul class="mt-12 flex flex-wrap gap-3">
+          {socials.map(([label, url]) => (
+            <li><a href={url} rel="noopener" target="_blank" class="inline-block rounded-full border border-black/15 px-4 py-1.5 text-sm text-ink no-underline hover:border-brand-cyan hover:text-brand-cyan-ink hover:no-underline">{label}</a></li>
+          ))}
+        </ul>
+      )}
+      <p class="mt-16"><a href="/athletes">← All athletes</a></p>
+    </div>
+  </article>
+</Base>

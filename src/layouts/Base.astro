@@ -1,33 +1,65 @@
 ---
 import '../styles/global.css';
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from 'emdash';
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from 'emdash/ui';
+import { createPublicPageContext } from 'emdash/page';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title?: string; description?: string }
-const {
-  title = 'Shade Global | Sports Marketing and Entertainment Management',
-  description = 'Shade Global builds enduring partnerships between Olympic and professional athletes, artists and brands.',
-} = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+interface Props {
+  title?: string;
+  description?: string | null;
+  image?: string | null;
+  /** Pass for CMS content pages so EmDash can add SEO and editing hooks */
+  content?: { collection: string; id: string; slug?: string | null };
+}
+const { title, description, image, content } = Astro.props;
+
+const [settings, menu] = await Promise.all([getSiteSettingsWithCacheHint(), getMenuWithCacheHint('primary')]);
+if (Astro.cache?.enabled) {
+  Astro.cache.set(settings.cacheHint);
+  Astro.cache.set(menu.cacheHint);
+}
+const siteTitle = settings.data?.title ?? 'Shade Global';
+const tagline = settings.data?.tagline ?? 'Sports Marketing and Entertainment Management';
+const fullTitle = title ? `${title} | ${siteTitle}` : `${siteTitle} | ${tagline}`;
+const fallbackMenu = [
+  { label: 'Meet the Team', url: '/team' },
+  { label: 'Our Athletes', url: '/athletes' },
+  { label: 'Recent News', url: '/news' },
+  { label: 'Brand Development', url: '/brand-development' },
+  { label: 'Partners', url: '/partners' },
+  { label: 'Contact Us', url: '/contact' },
+];
+const items = menu.data?.items?.length ? menu.data.items : fallbackMenu;
+
+const page = createPublicPageContext({
+  Astro,
+  kind: content ? 'content' : 'custom',
+  pageType: content ? 'article' : 'website',
+  title: fullTitle,
+  pageTitle: title ?? siteTitle,
+  description: description ?? tagline,
+  image,
+  content,
+  siteName: siteTitle,
+});
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <title>{fullTitle}</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
+    <EmDashHead page={page} />
   </head>
   <body class="min-h-screen bg-white">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3">Skip to content</a>
-    <Header />
+    <EmDashBodyStart page={page} />
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:p-3">Skip to content</a>
+    <Header items={items} />
     <main id="main"><slot /></main>
     <Footer />
+    <EmDashBodyEnd page={page} />
   </body>
 </html>

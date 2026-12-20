@@ -18,3 +18,11 @@
   h1, h2, h3 { @apply font-extralight tracking-tight; }
   a { @apply text-brand-cyan-ink underline-offset-4 hover:underline; }
 }
+
+/* Rich text from the CMS */
+@layer components {
+  .rich h2 { @apply text-3xl; }
+  .rich h3 { @apply text-2xl; }
+  .rich :where(ul) { @apply list-disc pl-6; }
+  .rich :where(ol) { @apply list-decimal pl-6; }
+}

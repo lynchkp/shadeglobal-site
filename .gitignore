@@ -6,3 +6,11 @@ dist/
 .env.*
 .dev.vars
 .DS_Store
+.cloudflare/
+.emdash/migrations.json
+uploads/
+data.db
+data.db-*
+.dev.vars.*
+# Local-only seed override (takes priority over seed/seed.json)
+.emdash/seed.json

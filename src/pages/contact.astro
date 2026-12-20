@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<Base title="Contact Us" description="Contact Shade Global in New York and Florida.">
+  <PageHeader title="Contact Us" intro="Sponsorship, media or representation inquiries: we would love to hear from you." />
+  <div class="mx-auto grid max-w-5xl gap-12 px-6 py-16 md:grid-cols-2">
+    <div class="space-y-8">
+      <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray">New York</h2><address class="mt-2 text-lg not-italic">171 West 57th Street<br />New York, NY 10019</address></div>
+      <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray">Mailing address</h2><address class="mt-2 text-lg not-italic">P.O. Box 1498<br />Ormond Beach, FL 32175</address></div>
+    </div>
+    <div class="space-y-8">
+      <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray">Phone</h2><p class="mt-2 text-lg"><a href="tel:+12123075128">212.307.5128</a></p></div>
+      <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray">Email</h2><p class="mt-2 text-lg"><a href="mailto:info@shadeglobal.com">info@shadeglobal.com</a></p></div>
+      <div><h2 class="text-sm font-semibold uppercase tracking-widest text-brand-gray">Follow</h2>
+        <ul class="mt-2 flex gap-5 text-lg">
+          <li><a href="https://www.instagram.com/shadeglobal/">Instagram</a></li>
+          <li><a href="https://twitter.com/ShadeGlobal">X</a></li>
+          <li><a href="https://www.facebook.com/ShadeGlobal">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Base>
