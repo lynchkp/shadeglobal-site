@@ -1,4 +1,4 @@
-import type { PortableTextBlock } from 'emdash';
+import { getEmDashEntry, search, type PortableTextBlock } from 'emdash';
 
 /** Sort by an integer `sort_order` field, lowest first, then by title. */
 export function bySortOrder<T extends { data: { sort_order?: number | null; title: string } }>(a: T, b: T) {
@@ -41,4 +41,39 @@ export function absoluteUrl(pathOrUrl: string | null | undefined, origin: string
   } catch {
     return null;
   }
+}
+
+/**
+ * News posts that mention an athlete by name, newest first. Uses the CMS
+ * full-text index, so imported WordPress posts match without any tagging.
+ */
+export async function newsMentioning(name: string, limit = 12) {
+  const phrase = `"${name.replace(/"/g, '')}"`;
+  const { items } = await search(phrase, { collections: ['news'], limit });
+  const entries = await Promise.all(items.map((r) => getEmDashEntry('news', r.slug ?? r.id).then((x) => x.entry)));
+  const date = (e: any) => new Date(e.data.publishedAt ?? e.data.createdAt ?? 0).getTime();
+  return entries.filter(Boolean).sort((a: any, b: any) => date(b) - date(a));
+}
+
+export interface HighlightGroup { year: string | null; items: { text: string; medal: 'gold' | 'silver' | 'bronze' | null }[] }
+
+/**
+ * Split career highlights into undated honors and a timeline grouped by the
+ * leading year, newest first. The text itself is shown exactly as entered.
+ */
+export function groupHighlights(list: { item?: string }[] | undefined): { honors: string[]; timeline: HighlightGroup[] } {
+  const honors: string[] = [];
+  const byYear = new Map<string, HighlightGroup['items']>();
+  for (const { item } of list ?? []) {
+    const text = (item ?? '').trim();
+    if (!text) continue;
+    const m = text.match(/^((?:19|20)\d{2})\s+(.+)$/);
+    if (!m) { honors.push(text); continue; }
+    const rest = m[2];
+    const medal = /\bgold\b|\b1st\b|champion\b/i.test(rest) ? 'gold' : /\bsilver\b|\b2nd\b/i.test(rest) ? 'silver' : /\bbronze\b|\b3rd\b/i.test(rest) ? 'bronze' : null;
+    if (!byYear.has(m[1])) byYear.set(m[1], []);
+    byYear.get(m[1])!.push({ text: rest, medal });
+  }
+  const timeline = [...byYear.entries()].sort(([a], [b]) => Number(b) - Number(a)).map(([year, items]) => ({ year, items }));
+  return { honors, timeline };
 }

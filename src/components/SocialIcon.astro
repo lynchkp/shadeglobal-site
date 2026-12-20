@@ -1,0 +1,20 @@
+---
+import { siFacebook, siInstagram, siTiktok, siX, siYoutube } from 'simple-icons';
+
+interface Props { name: 'Instagram' | 'TikTok' | 'X' | 'Facebook' | 'YouTube' | 'Website'; class?: string }
+const { name, class: cls = 'h-5 w-5' } = Astro.props;
+const paths: Record<string, string> = {
+  Instagram: siInstagram.path,
+  TikTok: siTiktok.path,
+  X: siX.path,
+  Facebook: siFacebook.path,
+  YouTube: siYoutube.path,
+};
+---
+{name === 'Website' ? (
+  <svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z" />
+  </svg>
+) : (
+  <svg class={cls} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={paths[name]} /></svg>
+)}

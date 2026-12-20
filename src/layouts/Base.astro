@@ -7,6 +7,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import JsonLd from '../components/JsonLd.astro';
 import Reveal from '../components/Reveal.astro';
+import Analytics from '../components/Analytics.astro';
 import { absoluteUrl } from '../lib/cms';
 import logo from '../assets/brand/logo-vertical.png';
 
@@ -14,6 +15,8 @@ interface Props {
   title?: string;
   description?: string | null;
   image?: string | null;
+  /** Description of the share image, for screen readers on social sites. */
+  imageAlt?: string | null;
   /** Pass for CMS content pages so EmDash can add SEO and editing hooks */
   content?: { collection: string; id: string; slug?: string | null };
   /** "article" adds BlogPosting structured data; profiles and listings use "website". */
@@ -23,7 +26,7 @@ interface Props {
   /** Extra schema.org objects for this page, e.g. a Person for an athlete profile. */
   jsonLd?: Record<string, unknown>[];
 }
-const { title, description, image, content, pageType, articleMeta, jsonLd = [] } = Astro.props;
+const { title, description, image, imageAlt, content, pageType, articleMeta, jsonLd = [] } = Astro.props;
 
 const [settings, menu] = await Promise.all([getSiteSettingsWithCacheHint(), getMenuWithCacheHint('primary')]);
 if (Astro.cache?.enabled) {
@@ -47,7 +50,14 @@ const items = menu.data?.items?.length ? menu.data.items : fallbackMenu;
 // address this request came in on (the workers.dev preview).
 const siteUrl = (settings.data?.url || Astro.url.origin).replace(/\/$/, '');
 const canonical = `${siteUrl}${Astro.url.pathname}`;
-const shareImage = absoluteUrl(image, Astro.url.origin) ?? absoluteUrl('/og-default.jpg', Astro.url.origin);
+// Share cards are 1200x630. Uploaded CMS photos are cropped to that through
+// the site's image endpoint; the default card is already that size.
+const uploaded = image?.startsWith('/_emdash/') ? absoluteUrl(image, Astro.url.origin) : null;
+const shareImage = uploaded
+  ? `${Astro.url.origin}/_image?href=${encodeURIComponent(uploaded)}&w=1200&h=630&f=jpeg&fit=cover&position=top`
+  : absoluteUrl(image, Astro.url.origin) ?? absoluteUrl('/og-default.jpg', Astro.url.origin);
+const shareIsCard = Boolean(uploaded) || !image;
+const shareAlt = image ? imageAlt : 'A U.S. gymnast mid-leap on the balance beam at the Rio 2016 Olympics, with the Shade Global logo';
 const social = Object.values(settings.data?.social ?? {}).filter((u): u is string => typeof u === 'string' && u.startsWith('http'));
 const organization = {
   '@context': 'https://schema.org',
@@ -95,6 +105,8 @@ const page = createPublicPageContext({
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#16181b" />
     <EmDashHead page={page} />
+    {shareIsCard && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    {shareAlt && <><meta property="og:image:alt" content={shareAlt} /><meta name="twitter:image:alt" content={shareAlt} /></>}
     <JsonLd data={[organization, ...jsonLd]} />
     <Reveal />
   </head>
@@ -105,5 +117,6 @@ const page = createPublicPageContext({
     <main id="main"><slot /></main>
     <Footer />
     <EmDashBodyEnd page={page} />
+    <Analytics />
   </body>
 </html>

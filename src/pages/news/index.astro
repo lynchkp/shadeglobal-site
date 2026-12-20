@@ -3,24 +3,59 @@ import { getEmDashCollection } from 'emdash';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import NewsCard from '../../components/NewsCard.astro';
+import { bySortOrder, newsMentioning } from '../../lib/cms';
 
+const athleteSlug = Astro.url.searchParams.get('athlete');
 const cursor = Astro.url.searchParams.get('after') ?? undefined;
-const { entries, cacheHint, nextCursor } = await getEmDashCollection('news', {
-  status: 'published', limit: 12, orderBy: { published_at: 'desc' }, cursor,
-});
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const athletesRes = await getEmDashCollection('athletes', { status: 'published' });
+const athletes = [...athletesRes.entries].sort(bySortOrder);
+const athlete = athleteSlug ? athletes.find((a: any) => (a.data.slug ?? a.id) === athleteSlug || a.id === athleteSlug) : undefined;
+
+let entries: any[];
+let nextCursor: string | undefined;
+if (athlete) {
+  // Posts that mention the athlete by name; no paging needed at this size.
+  entries = await newsMentioning(athlete.data.title, 50);
+} else {
+  const res = await getEmDashCollection('news', { status: 'published', limit: 12, orderBy: { published_at: 'desc' }, cursor });
+  if (Astro.cache?.enabled) Astro.cache.set(res.cacheHint);
+  entries = res.entries;
+  nextCursor = res.nextCursor;
+}
+if (Astro.cache?.enabled) Astro.cache.set(athletesRes.cacheHint);
+const slugOf = (a: any) => a.data.slug ?? a.id;
+const chip = 'rounded-full border px-4 py-1.5 text-sm no-underline transition hover:no-underline';
 ---
-<Base title="Recent News" description="Press and announcements from Shade Global and its athletes.">
-  <PageHeader title="Recent News" />
+<Base
+  title={athlete ? `${athlete.data.title} in the News` : 'Recent News'}
+  description={athlete ? `Press and announcements about ${athlete.data.title}.` : 'Press and announcements from Shade Global and its athletes.'}
+>
+  <PageHeader title={athlete ? `${athlete.data.title} in the News` : 'Recent News'} />
   <div class="mx-auto max-w-7xl px-6 py-16">
-    {entries.length === 0 ? <p class="text-ink/70">No news yet.</p> : (
+    {athletes.length > 1 && (
+      <nav aria-label="Filter news by athlete" class="mb-12 flex flex-wrap gap-2">
+        <a href="/news" aria-current={!athlete ? 'page' : undefined} class:list={[chip, !athlete ? 'border-ink bg-ink text-white' : 'border-line-strong text-ink hover:border-ink']}>All news</a>
+        {athletes.map((a: any) => {
+          const on = athlete && slugOf(a) === slugOf(athlete);
+          return <a href={`/news?athlete=${slugOf(a)}`} aria-current={on ? 'page' : undefined} class:list={[chip, on ? 'border-ink bg-ink text-white' : 'border-line-strong text-ink hover:border-ink']}>{a.data.title}</a>;
+        })}
+      </nav>
+    )}
+    {entries.length === 0 ? (
+      <p class="text-ink/70">{athlete ? `No news about ${athlete.data.title} yet.` : 'No news yet.'}</p>
+    ) : (
       <div data-reveal-group class="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
         {entries.map((p) => <NewsCard post={p} />)}
       </div>
     )}
-    <div class="mt-16 flex justify-between">
-      {cursor ? <a href="/news">← Newest</a> : <span />}
-      {nextCursor && <a href={`/news?after=${encodeURIComponent(nextCursor)}`}>Older news →</a>}
-    </div>
+    {athlete ? (
+      <p class="mt-16"><a href={`/athletes/${slugOf(athlete)}`}>← {athlete.data.title}'s profile</a></p>
+    ) : (
+      <div class="mt-16 flex justify-between">
+        {cursor ? <a href="/news">← Newest</a> : <span />}
+        {nextCursor && <a href={`/news?after=${encodeURIComponent(nextCursor)}`}>Older news →</a>}
+      </div>
+    )}
   </div>
 </Base>

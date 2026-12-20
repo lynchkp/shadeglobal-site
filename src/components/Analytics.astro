@@ -1,0 +1,14 @@
+---
+/**
+ * Cloudflare Web Analytics: cookie-free visit counts.
+ * The token is public (it ships in every page). Set it as the build variable
+ * PUBLIC_CF_WEB_ANALYTICS_TOKEN in Workers Builds. Without one, nothing loads.
+ * Once shadeglobal.com is on Cloudflare, Web Analytics can instead be turned
+ * on for the domain with no token here; leave the variable unset then so
+ * visits aren't counted twice.
+ */
+const token = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
+---
+{token && (
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token })}></script>
+)}

@@ -2,7 +2,9 @@
 import { getEmDashEntry } from 'emdash';
 import { Image, PortableText } from 'emdash/ui';
 import Base from '../../layouts/Base.astro';
-import { absoluteUrl, mediaUrl, plainText } from '../../lib/cms';
+import NewsCard from '../../components/NewsCard.astro';
+import SocialIcon from '../../components/SocialIcon.astro';
+import { absoluteUrl, groupHighlights, mediaUrl, newsMentioning, plainText } from '../../lib/cms';
 
 const { slug } = Astro.params;
 if (!slug) return Astro.rewrite('/404');
@@ -12,9 +14,11 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const d = athlete.data as any;
 const sports: { label: string; slug: string }[] = d.terms?.sport ?? [];
-const socials = [
+const socials = ([
   ['Instagram', d.instagram], ['TikTok', d.tiktok], ['X', d.x], ['Facebook', d.facebook], ['YouTube', d.youtube], ['Website', d.website],
-].filter(([, url]) => url) as [string, string][];
+] as const).filter(([, url]) => url) as unknown as [Parameters<typeof SocialIcon>[0]['name'], string][];
+const { honors, timeline } = groupHighlights(d.highlights);
+const news = await newsMentioning(d.title, 6);
 
 const photo = mediaUrl(d.photo);
 const person = {
@@ -28,45 +32,99 @@ const person = {
   sameAs: socials.length ? socials.map(([, url]) => url) : undefined,
   agent: { '@id': `${Astro.url.origin}/#organization` },
 };
+const medalColor = { gold: 'bg-medal-gold', silver: 'bg-medal-silver', bronze: 'bg-medal-bronze' } as const;
 ---
-<Base title={d.title} description={d.headline || plainText(d.bio)} image={photo} pageType="website" jsonLd={[person]} content={{ collection: 'athletes', id: d.id, slug }}>
-  <article class="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[2fr_3fr] md:gap-16 md:py-24">
-    <div {...athlete.edit.photo} class="md:sticky md:top-28 md:self-start">
-      <Image image={d.photo} width={900} priority class="aspect-[4/5] w-full rounded-sm object-cover" />
-    </div>
-    <div>
-      <p class="text-xs font-semibold uppercase tracking-widest text-brand-cyan-ink">
-        {sports.map((s, i) => <>{i > 0 && ' · '}<a href={`/athletes?sport=${s.slug}`}>{s.label}</a></>)}
-      </p>
-      <h1 {...athlete.edit.title} class="mt-2 text-5xl md:text-6xl">{d.title}</h1>
-      {d.headline && <p {...athlete.edit.headline} class="mt-4 text-xl text-ink/70">{d.headline}</p>}
+<Base title={d.title} description={d.headline || plainText(d.bio)} image={photo} imageAlt={d.photo?.alt} pageType="website" jsonLd={[person]} content={{ collection: 'athletes', id: d.id, slug }}>
+  <article>
+    <header class="relative isolate overflow-hidden bg-ink text-white">
+      <div aria-hidden="true" class="absolute -right-40 -top-40 -z-10 h-[36rem] w-[36rem] rounded-full bg-brand-cyan/20 blur-3xl"></div>
+      <div class="mx-auto grid max-w-7xl items-end gap-10 px-6 pt-12 md:grid-cols-[5fr_7fr] md:gap-16 md:pt-20">
+        <div {...athlete.edit.photo} class="hero-copy">
+          <div class="overflow-hidden rounded-t-sm md:rounded-sm md:mb-[-4rem] md:shadow-2xl">
+            <Image image={d.photo} width={900} priority class="hero-photo aspect-[4/5] w-full object-cover" />
+          </div>
+        </div>
+        <div class="hero-copy pb-12 md:pb-20">
+          {sports.length > 0 && (
+            <ul class="flex flex-wrap gap-2">
+              {sports.map((s) => (
+                <li><a href={`/athletes?sport=${s.slug}`} class="inline-block rounded-full border border-brand-cyan/50 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-cyan no-underline transition hover:bg-brand-cyan/10 hover:no-underline">{s.label}</a></li>
+              ))}
+            </ul>
+          )}
+          <h1 {...athlete.edit.title} class="mt-5 text-6xl leading-[0.95] md:text-8xl">{d.title}</h1>
+          {d.headline && <p {...athlete.edit.headline} class="mt-5 max-w-xl text-xl text-white/80">{d.headline}</p>}
+          {socials.length > 0 && (
+            <ul class="mt-8 flex flex-wrap gap-3">
+              {socials.map(([label, url]) => (
+                <li>
+                  <a href={url} rel="noopener" target="_blank" aria-label={`${d.title} on ${label}`} title={label}
+                     class="grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white no-underline transition hover:-translate-y-0.5 hover:border-brand-cyan hover:text-brand-cyan hover:no-underline">
+                    <SocialIcon name={label} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </header>
 
-      {d.highlights?.length > 0 && (
-        <section class="mt-12">
-          <h2 class="text-2xl">Career Highlights</h2>
-          <ul class="mt-5 divide-y divide-line border-y border-line">
-            {d.highlights.map((h: any) => <li class="py-3 text-ink/85">{h.item}</li>)}
-          </ul>
-        </section>
-      )}
+    {honors.length > 0 && (
+      <section aria-label="Career honors" class="border-b border-line bg-mist pb-14 pt-14 md:pt-28">
+        <ul data-reveal-group class="mx-auto grid max-w-7xl gap-4 px-6 sm:grid-cols-2 lg:grid-cols-3">
+          {honors.map((h) => (
+            <li class="rounded-sm border-l-2 border-brand-cyan bg-white px-5 py-4 text-ink/85 shadow-sm">{h}</li>
+          ))}
+        </ul>
+      </section>
+    )}
 
+    <div class:list={['mx-auto grid max-w-7xl gap-16 px-6 pb-8 md:grid-cols-[7fr_5fr]', honors.length ? 'pt-16' : 'pt-16 md:pt-32']}>
       {d.bio?.length > 0 && (
-        <section class="mt-12">
-          <h2 class="text-2xl">Background</h2>
-          <div {...athlete.edit.bio} class="rich mt-5 space-y-5 leading-relaxed text-ink/80">
+        <section data-reveal>
+          <h2 class="text-3xl">Background</h2>
+          <div {...athlete.edit.bio} class="rich mt-6 space-y-5 text-lg leading-relaxed text-ink/80">
             <PortableText value={d.bio} />
           </div>
         </section>
       )}
 
-      {socials.length > 0 && (
-        <ul class="mt-12 flex flex-wrap gap-3">
-          {socials.map(([label, url]) => (
-            <li><a href={url} rel="noopener" target="_blank" class="inline-block rounded-full border border-line-strong px-4 py-1.5 text-sm text-ink no-underline hover:border-brand-cyan hover:text-brand-cyan-ink hover:no-underline">{label}</a></li>
-          ))}
-        </ul>
+      {timeline.length > 0 && (
+        <section data-reveal>
+          <h2 class="text-3xl">Career Highlights</h2>
+          <ol class="mt-6 border-l border-line">
+            {timeline.map((g) => (
+              <li class="relative pb-8 pl-6 last:pb-0">
+                <span aria-hidden="true" class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-brand-cyan ring-4 ring-white"></span>
+                <p class="text-sm font-semibold tracking-widest text-brand-cyan-ink">{g.year}</p>
+                <ul class="mt-2 space-y-2">
+                  {g.items.map((it) => (
+                    <li class="flex gap-3 text-ink/85">
+                      <span aria-hidden="true" class:list={['mt-2 h-1.5 w-1.5 shrink-0 rounded-full', it.medal ? medalColor[it.medal] : 'bg-line-strong']}></span>
+                      <span>{it.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
-      <p class="mt-16"><a href="/athletes">← All athletes</a></p>
     </div>
+
+    {news.length > 0 && (
+      <section class="mx-auto max-w-7xl px-6 pt-16">
+        <div class="flex items-end justify-between gap-6 border-t border-line pt-16">
+          <h2 data-reveal class="text-3xl md:text-4xl">{d.title} in the News</h2>
+          <a href={`/news?athlete=${slug}`} class="font-medium">All news →</a>
+        </div>
+        <div data-reveal-group class="mt-10 grid gap-10 md:grid-cols-3">
+          {news.slice(0, 3).map((p) => <NewsCard post={p} />)}
+        </div>
+      </section>
+    )}
+
+    <p class="mx-auto max-w-7xl px-6 pt-16"><a href="/athletes">← All athletes</a></p>
   </article>
 </Base>

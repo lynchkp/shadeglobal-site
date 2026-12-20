@@ -26,6 +26,10 @@
   --color-mist-strong: #eceef0;
   --color-line: #e4e6e9;
   --color-line-strong: #cdd0d4;
+  /* Medal markers on athlete timelines (decorative, paired with text). */
+  --color-medal-gold: #c9a227;
+  --color-medal-silver: #a7adb4;
+  --color-medal-bronze: #b0773c;
   --font-sans: "Raleway Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
