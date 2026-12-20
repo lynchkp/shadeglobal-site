@@ -9,7 +9,6 @@ import JsonLd from '../components/JsonLd.astro';
 import Reveal from '../components/Reveal.astro';
 import Analytics from '../components/Analytics.astro';
 import { absoluteUrl } from '../lib/cms';
-import logo from '../assets/brand/logo-vertical.png';
 
 interface Props {
   title?: string;
@@ -66,7 +65,7 @@ const organization = {
   name: siteTitle,
   description: tagline,
   url: `${siteUrl}/`,
-  logo: absoluteUrl(logo.src, Astro.url.origin),
+  logo: absoluteUrl('/brand/shade-global-logo.png', Astro.url.origin),
   email: 'info@shadeglobal.com',
   telephone: '+1-212-307-5128',
   address: {
@@ -101,6 +100,7 @@ const page = createPublicPageContext({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <link rel="icon" type="image/svg+xml" href="/brand/shade-global-logo.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#16181b" />
