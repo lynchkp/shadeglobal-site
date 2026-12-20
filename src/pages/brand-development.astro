@@ -12,7 +12,7 @@ const youtubeId = (url?: string) => url?.match(/(?:youtu\.be\/|v=|embed\/)([\w-]
 ---
 <Base title="Brand Development" description="Brand development and entertainment clients of Shade Global.">
   <PageHeader title="Brand Development" intro="Filmmakers, authors, brands and organizations we have helped grow." />
-  <div class="mx-auto max-w-5xl divide-y divide-black/5 px-6">
+  <div class="mx-auto max-w-5xl divide-y divide-line px-6">
     {clients.map((c) => {
       const d = c.data as any;
       const vid = youtubeId(d.video_url);

@@ -11,7 +11,7 @@ const team = [...entries].sort(bySortOrder);
 ---
 <Base title="Meet the Team" description="The people behind Shade Global.">
   <PageHeader title="Meet the Team" />
-  <div class="mx-auto max-w-5xl divide-y divide-black/5 px-6">
+  <div class="mx-auto max-w-5xl divide-y divide-line px-6">
     {team.map((m) => {
       const d = m.data as any;
       return (

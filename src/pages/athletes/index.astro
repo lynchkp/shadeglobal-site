@@ -19,9 +19,9 @@ const usedSports = sports.filter((s: any) => (s.count ?? 1) > 0);
   <div class="mx-auto max-w-7xl px-6 py-16">
     {usedSports.length > 1 && (
       <nav aria-label="Filter by sport" class="mb-12 flex flex-wrap gap-2">
-        <a href="/athletes" class:list={['rounded-full border px-4 py-1.5 text-sm no-underline hover:no-underline', !sport ? 'border-ink bg-ink text-white' : 'border-black/15 text-ink hover:border-ink']}>All</a>
+        <a href="/athletes" class:list={['rounded-full border px-4 py-1.5 text-sm no-underline hover:no-underline', !sport ? 'border-ink bg-ink text-white' : 'border-line-strong text-ink hover:border-ink']}>All</a>
         {usedSports.map((s: any) => (
-          <a href={`/athletes?sport=${s.slug}`} class:list={['rounded-full border px-4 py-1.5 text-sm no-underline hover:no-underline', sport === s.slug ? 'border-ink bg-ink text-white' : 'border-black/15 text-ink hover:border-ink']}>{s.label}</a>
+          <a href={`/athletes?sport=${s.slug}`} class:list={['rounded-full border px-4 py-1.5 text-sm no-underline hover:no-underline', sport === s.slug ? 'border-ink bg-ink text-white' : 'border-line-strong text-ink hover:border-ink']}>{s.label}</a>
         ))}
       </nav>
     )}
