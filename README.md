@@ -55,7 +55,7 @@ The sample entries in the seed are copied word for word from the original site.
 
 ## Deploying on Cloudflare
 
-Workers Builds settings: build command `npm run build`, deploy command `npm run release` (runs `cf deploy --prebuilt`). The first deploy creates the `shadeglobal-site` D1 database and `shadeglobal-media` R2 bucket. Then visit `/_emdash/admin` to run the setup wizard and create the admin account (passkey).
+Workers Builds settings: build command `npm run build`, deploy command `npm run release` (runs `cf deploy --prebuilt`). The first deploy creates the `shadeglobal-site` D1 database and session KV namespace. The `shadeglobal-media` R2 bucket must be created by hand first (R2 Object Storage, Create bucket), because the deploy can't create it. Then visit `/_emdash/admin` to run the setup wizard and create the admin account (passkey).
 
 Importing content (including the WordPress import) needs the Workers Paid plan; the Free plan's 10 ms CPU limit is too low for media processing.
 
