@@ -20,5 +20,11 @@ if (!fp) {
   console.error('Could not read the target fingerprint from the status report.');
   process.exit(1);
 }
-const apply = emdash(['--expected-target-fingerprint', fp]);
+// A Worker cut off by the CPU limit mid-migration leaves the lock held.
+// Only take it over once it's stale (over 2 minutes old), so a migration
+// that is genuinely running isn't interrupted.
+const lock = (status.stdout + status.stderr).match(/Migration lock: held since (\S+) \(id (\d+)\)/);
+const takeOver = lock && Date.now() - Date.parse(lock[1]) > 2 * 60 * 1000 ? ['--take-over-lock', lock[2]] : [];
+if (takeOver.length) console.log(`Taking over stale migration lock ${lock[2]} (held since ${lock[1]}).`);
+const apply = emdash([...takeOver, '--expected-target-fingerprint', fp]);
 process.exit(apply.status ?? 1);
