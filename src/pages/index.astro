@@ -68,12 +68,12 @@ const rows = [
       alt="A climber on an overhanging orange rock face"
       widths={[480, 750]}
       sizes="100vw"
-      class="absolute inset-0 -z-10 h-full w-full object-cover"
+      class="hero-photo absolute inset-0 -z-10 h-full w-full object-cover"
       loading="eager"
       fetchpriority="high"
     />
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent"></div>
-    <div class="mx-auto w-full max-w-7xl px-6 pb-16">
+    <div class="hero-copy mx-auto w-full max-w-7xl px-6 pb-16">
       <h1 class="text-6xl leading-[0.95] text-white md:text-8xl">Reach<br />New<br />Heights.</h1>
       <p class="mt-6 max-w-md text-lg text-white/85">Sports marketing and entertainment management built on lasting relationships.</p>
     </div>
@@ -82,14 +82,16 @@ const rows = [
   <div class="mx-auto max-w-7xl space-y-24 px-6 py-24 md:space-y-32">
     {rows.map((r, i) => (
       <section class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+        <div data-reveal class:list={['overflow-hidden rounded-sm', i % 2 === 1 && 'md:order-2']}>
         <Image
           src={r.img}
           alt={r.alt}
           widths={[480, 800, 1200]}
           sizes="(min-width: 768px) 50vw, 100vw"
-          class:list={['aspect-[4/3] w-full rounded-sm object-cover', i % 2 === 1 && 'md:order-2']}
+          class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-[1.03]"
         />
-        <div>
+        </div>
+        <div data-reveal>
           <h2 class="text-4xl md:text-5xl">{r.title}</h2>
           {r.body.map((p) => <p class="mt-6 leading-relaxed text-ink/75">{p}</p>)}
           {r.links.length > 0 && (
@@ -107,10 +109,10 @@ const rows = [
     <section class="bg-mist py-24">
       <div class="mx-auto max-w-7xl px-6">
         <div class="flex items-end justify-between gap-6">
-          <h2 class="text-4xl md:text-5xl">Our Athletes</h2>
+          <h2 data-reveal class="text-4xl md:text-5xl">Our Athletes</h2>
           <a href="/athletes" class="font-medium">All athletes →</a>
         </div>
-        <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-reveal-group class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((a) => <AthleteCard athlete={a} />)}
         </div>
       </div>
@@ -120,10 +122,10 @@ const rows = [
   {latestNews.length > 0 && (
     <section class="mx-auto max-w-7xl px-6 py-24">
       <div class="flex items-end justify-between gap-6">
-        <h2 class="text-4xl md:text-5xl">Recent News</h2>
+        <h2 data-reveal class="text-4xl md:text-5xl">Recent News</h2>
         <a href="/news" class="font-medium">All news →</a>
       </div>
-      <div class="mt-12 grid gap-10 md:grid-cols-3">
+      <div data-reveal-group class="mt-12 grid gap-10 md:grid-cols-3">
         {latestNews.map((p) => <NewsCard post={p} />)}
       </div>
     </section>
@@ -133,7 +135,7 @@ const rows = [
     <section class="border-y border-line py-16">
       <div class="mx-auto max-w-7xl px-6">
         <p class="text-center text-xs font-semibold uppercase tracking-widest text-brand-gray-ink">Partners</p>
-        <ul class="mt-10 grid grid-cols-2 items-center gap-x-10 gap-y-8 sm:grid-cols-4 lg:grid-cols-8">
+        <ul data-reveal-group class="mt-10 grid grid-cols-2 items-center gap-x-10 gap-y-8 sm:grid-cols-4 lg:grid-cols-8">
           {partners.map((p) => (
             <li class="flex h-16 items-center justify-center">
               <CmsImage image={p.data.logo} width={240} alt={p.data.title} class="max-h-16 w-auto object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
@@ -147,12 +149,12 @@ const rows = [
   <section class="relative isolate overflow-hidden">
     <Image src={racer} alt="A wheelchair racer leaning forward in a racing chair" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 h-full w-full object-cover" />
     <div class="absolute inset-0 -z-10 bg-ink/60"></div>
-    <div class="mx-auto max-w-7xl px-6 py-28 text-white">
+    <div data-reveal class="mx-auto max-w-7xl px-6 py-28 text-white">
       <h2 class="text-4xl md:text-5xl">Meet the Team</h2>
       <p class="mt-4 max-w-xl text-white/85">Our website only tells you so much of our story. Reach out and get to know the real us, unfiltered.</p>
       <div class="mt-8 flex flex-wrap gap-4">
-        <a href="/team" class="rounded-full bg-brand-cyan-ink px-6 py-3 font-semibold text-white no-underline hover:bg-brand-cyan-deep">Meet the Team</a>
-        <a href="/contact" class="rounded-full border border-white/70 px-6 py-3 font-semibold text-white no-underline hover:bg-white/10">Contact Us</a>
+        <a href="/team" class="rounded-full bg-brand-cyan-ink px-6 py-3 font-semibold text-white no-underline transition hover:-translate-y-0.5 hover:bg-brand-cyan-deep">Meet the Team</a>
+        <a href="/contact" class="rounded-full border border-white/70 px-6 py-3 font-semibold text-white no-underline transition hover:-translate-y-0.5 hover:bg-white/10">Contact Us</a>
       </div>
     </div>
   </section>

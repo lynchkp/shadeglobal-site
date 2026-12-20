@@ -2,7 +2,7 @@
 import { getEmDashEntry } from 'emdash';
 import { Image, PortableText } from 'emdash/ui';
 import Base from '../../layouts/Base.astro';
-import { formatDate } from '../../lib/cms';
+import { formatDate, mediaUrl, plainText } from '../../lib/cms';
 
 const { slug } = Astro.params;
 if (!slug) return Astro.rewrite('/404');
@@ -10,8 +10,10 @@ const { entry: post, cacheHint } = await getEmDashEntry('news', slug);
 if (!post) return Astro.rewrite('/404');
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const d = post.data as any;
+const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : undefined);
+const articleMeta = { publishedTime: iso(d.publishedAt ?? d.createdAt), modifiedTime: iso(d.updatedAt) };
 ---
-<Base title={d.title} description={d.excerpt} image={d.featured_image?.src} content={{ collection: 'news', id: d.id, slug }}>
+<Base title={d.title} description={d.excerpt || plainText(d.content) || null} image={mediaUrl(d.featured_image)} articleMeta={articleMeta} content={{ collection: 'news', id: d.id, slug }}>
   <article class="mx-auto max-w-3xl px-6 py-16 md:py-24">
     <p class="text-xs font-semibold uppercase tracking-widest text-brand-gray-ink">
       {formatDate(d.publishedAt ?? d.createdAt)}{d.source && <> · {d.source_url ? <a href={d.source_url} rel="noopener">{d.source}</a> : d.source}</>}

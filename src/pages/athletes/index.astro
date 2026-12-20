@@ -28,7 +28,7 @@ const usedSports = sports.filter((s: any) => (s.count ?? 1) > 0);
     {athletes.length === 0 ? (
       <p class="text-ink/70">No athletes to show yet.</p>
     ) : (
-      <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div data-reveal-group class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {athletes.map((a) => <AthleteCard athlete={a} />)}
       </div>
     )}

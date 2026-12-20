@@ -14,7 +14,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
   <PageHeader title="Recent News" />
   <div class="mx-auto max-w-7xl px-6 py-16">
     {entries.length === 0 ? <p class="text-ink/70">No news yet.</p> : (
-      <div class="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+      <div data-reveal-group class="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
         {entries.map((p) => <NewsCard post={p} />)}
       </div>
     )}

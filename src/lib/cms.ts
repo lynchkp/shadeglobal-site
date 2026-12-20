@@ -19,3 +19,26 @@ export function formatDate(d: Date | string | null | undefined): string {
   if (!d) return '';
   return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
+
+/**
+ * Path or URL of a CMS image field, for social cards and structured data.
+ * Uploaded files are served from EmDash's media route by storage key.
+ */
+export function mediaUrl(image: any): string | null {
+  if (!image) return null;
+  const key = image.meta?.storageKey ?? image.storageKey;
+  if (key) return `/_emdash/api/media/file/${key}`;
+  if (typeof image.src === 'string' && image.src) return image.src;
+  if (typeof image.url === 'string' && image.url) return image.url;
+  return image.id ? `/_emdash/api/media/file/${image.id}` : null;
+}
+
+/** Make a root-relative path absolute against `origin`. */
+export function absoluteUrl(pathOrUrl: string | null | undefined, origin: string): string | null {
+  if (!pathOrUrl) return null;
+  try {
+    return new URL(pathOrUrl, origin).href;
+  } catch {
+    return null;
+  }
+}

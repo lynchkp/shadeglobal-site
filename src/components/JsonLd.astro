@@ -1,0 +1,7 @@
+---
+/** schema.org structured data. `<` is escaped so content can't close the script tag. */
+interface Props { data: Record<string, unknown>[] }
+const { data } = Astro.props;
+const json = (d: unknown) => JSON.stringify(d).replace(/</g, '\\u003c');
+---
+{data.map((d) => <script type="application/ld+json" set:html={json(d)} />)}

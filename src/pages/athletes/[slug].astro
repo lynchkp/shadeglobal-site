@@ -2,7 +2,7 @@
 import { getEmDashEntry } from 'emdash';
 import { Image, PortableText } from 'emdash/ui';
 import Base from '../../layouts/Base.astro';
-import { plainText } from '../../lib/cms';
+import { absoluteUrl, mediaUrl, plainText } from '../../lib/cms';
 
 const { slug } = Astro.params;
 if (!slug) return Astro.rewrite('/404');
@@ -15,8 +15,21 @@ const sports: { label: string; slug: string }[] = d.terms?.sport ?? [];
 const socials = [
   ['Instagram', d.instagram], ['TikTok', d.tiktok], ['X', d.x], ['Facebook', d.facebook], ['YouTube', d.youtube], ['Website', d.website],
 ].filter(([, url]) => url) as [string, string][];
+
+const photo = mediaUrl(d.photo);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: d.title,
+  description: d.headline || plainText(d.bio) || undefined,
+  image: absoluteUrl(photo, Astro.url.origin) ?? undefined,
+  url: Astro.url.origin + Astro.url.pathname,
+  knowsAbout: sports.length ? sports.map((s) => s.label) : undefined,
+  sameAs: socials.length ? socials.map(([, url]) => url) : undefined,
+  agent: { '@id': `${Astro.url.origin}/#organization` },
+};
 ---
-<Base title={d.title} description={d.headline ?? plainText(d.bio)} image={d.photo?.src} content={{ collection: 'athletes', id: d.id, slug }}>
+<Base title={d.title} description={d.headline || plainText(d.bio)} image={photo} pageType="website" jsonLd={[person]} content={{ collection: 'athletes', id: d.id, slug }}>
   <article class="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[2fr_3fr] md:gap-16 md:py-24">
     <div {...athlete.edit.photo} class="md:sticky md:top-28 md:self-start">
       <Image image={d.photo} width={900} priority class="aspect-[4/5] w-full rounded-sm object-cover" />

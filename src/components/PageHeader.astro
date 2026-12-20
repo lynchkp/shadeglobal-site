@@ -4,7 +4,7 @@ const { title, intro } = Astro.props;
 ---
 <section class="border-b border-line bg-mist">
   <div class="mx-auto max-w-7xl px-6 py-16 md:py-20">
-    <h1 class="text-5xl md:text-6xl">{title}</h1>
+    <h1 data-reveal class="text-5xl md:text-6xl">{title}</h1>
     {intro && <p class="mt-5 max-w-2xl text-lg text-ink/70">{intro}</p>}
   </div>
 </section>

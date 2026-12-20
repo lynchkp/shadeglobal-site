@@ -17,7 +17,7 @@ const youtubeId = (url?: string) => url?.match(/(?:youtu\.be\/|v=|embed\/)([\w-]
       const d = c.data as any;
       const vid = youtubeId(d.video_url);
       return (
-        <section class="grid gap-8 py-16 md:grid-cols-[1fr_2fr] md:gap-12">
+        <section data-reveal class="grid gap-8 py-16 md:grid-cols-[1fr_2fr] md:gap-12">
           <div>{d.image && <Image image={d.image} width={480} class="w-full rounded-sm object-contain" />}</div>
           <div>
             <h2 class="text-3xl md:text-4xl">{d.title}</h2>

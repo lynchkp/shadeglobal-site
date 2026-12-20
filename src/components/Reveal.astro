@@ -1,0 +1,51 @@
+---
+/**
+ * Scroll reveal: elements with `data-reveal` fade up as they enter the
+ * viewport. Runs only when the visitor hasn't asked for reduced motion, and
+ * content stays visible if JavaScript doesn't run (the hiding CSS is gated
+ * on the `motion` class this script adds).
+ */
+---
+<script is:inline>
+  (() => {
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+    const root = document.documentElement;
+    root.classList.add('motion');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    const start = () => {
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+      // Stagger children of a [data-reveal-group] (card grids).
+      document.querySelectorAll('[data-reveal-group]').forEach((group) => {
+        [...group.children].forEach((child, i) => {
+          child.setAttribute('data-reveal', '');
+          child.style.setProperty('--reveal-delay', `${Math.min(i, 7) * 70}ms`);
+          io.observe(child);
+        });
+      });
+      // A fast scroll or an anchor jump can skip past an element without it
+      // ever intersecting; reveal anything that is already above the fold.
+      let queued = false;
+      const sweep = () => {
+        queued = false;
+        document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('is-visible'); io.unobserve(el); }
+        });
+      };
+      window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sweep); } }, { passive: true });
+      const header = document.querySelector('[data-site-header]');
+      if (header) {
+        const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
+</script>

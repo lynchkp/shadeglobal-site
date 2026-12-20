@@ -15,7 +15,7 @@ const team = [...entries].sort(bySortOrder);
     {team.map((m) => {
       const d = m.data as any;
       return (
-        <section class="grid gap-8 py-16 md:grid-cols-[1fr_2fr] md:gap-12">
+        <section data-reveal class="grid gap-8 py-16 md:grid-cols-[1fr_2fr] md:gap-12">
           <div>{d.photo && <Image image={d.photo} width={480} class="aspect-[4/5] w-full rounded-sm object-cover" />}</div>
           <div>
             <h2 class="text-4xl">{d.title}</h2>

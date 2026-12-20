@@ -44,3 +44,32 @@
   .rich :where(ul) { @apply list-disc pl-6; }
   .rich :where(ol) { @apply list-decimal pl-6; }
 }
+
+/* Motion. Everything here is off for visitors who prefer reduced motion:
+   the `motion` class is only added when they haven't asked for it. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 220ms; }
+
+.motion [data-reveal] {
+  opacity: 0;
+  translate: 0 1.25rem;
+  transition: opacity 700ms cubic-bezier(.2,.7,.2,1), translate 700ms cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion [data-reveal].is-visible { opacity: 1; translate: 0 0; }
+
+/* Home hero: the photo settles from a slight zoom, then the words rise in. */
+@keyframes hero-settle { from { scale: 1.06; } to { scale: 1; } }
+@keyframes rise-in { from { opacity: 0; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
+.motion .hero-photo { animation: hero-settle 2.4s cubic-bezier(.2,.7,.2,1) both; }
+.motion .hero-copy > * { animation: rise-in 900ms cubic-bezier(.2,.7,.2,1) both; }
+.motion .hero-copy > :nth-child(2) { animation-delay: 150ms; }
+
+/* Header gains a soft shadow once the page scrolls. */
+[data-site-header] { transition: box-shadow 300ms ease; }
+[data-site-header][data-scrolled] { box-shadow: 0 6px 24px -12px rgb(22 24 27 / 0.25); }
+
