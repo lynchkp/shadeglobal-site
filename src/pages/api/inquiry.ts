@@ -25,8 +25,11 @@ export const POST: APIRoute = async ({ request, locals, redirect, url }) => {
   // Honeypot: people never see this field; bots fill it in.
   if (clip(form.get('website'), 200)) return back('sent=1');
 
+  // Only enforced once both keys are set, so the form never demands a check
+  // that the page isn't showing.
   const secret = (env as Record<string, unknown>).TURNSTILE_SECRET_KEY;
-  if (typeof secret === 'string' && secret) {
+  const siteKey = (env as Record<string, unknown>).TURNSTILE_SITE_KEY || import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+  if (typeof secret === 'string' && secret && siteKey) {
     const ok = await turnstileOk(secret, clip(form.get('cf-turnstile-response'), 4096), request.headers.get('CF-Connecting-IP'));
     if (!ok) return back('error=verify');
   }

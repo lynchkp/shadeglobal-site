@@ -1,5 +1,6 @@
 ---
 import { getEmDashCollection } from 'emdash';
+import { env } from 'cloudflare:workers';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { INQUIRY_TYPES } from '../lib/inquiries';
@@ -14,7 +15,10 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const athletes = [...entries].sort(bySortOrder).map((a: any) => a.data.title as string);
 const preAthlete = athletes.includes(q.get('athlete') ?? '') ? q.get('athlete')! : '';
 const preType = (INQUIRY_TYPES as readonly string[]).includes(q.get('type') ?? '') ? q.get('type')! : preAthlete ? INQUIRY_TYPES[0] : '';
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+// Read at request time so the key can be set in the Cloudflare dashboard
+// (Variables and Secrets) next to TURNSTILE_SECRET_KEY, without a rebuild.
+const runtimeKey = (env as Record<string, unknown>).TURNSTILE_SITE_KEY;
+const siteKey = (typeof runtimeKey === 'string' && runtimeKey) || import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 const errors: Record<string, string> = {
   missing: 'Please add your name, a valid email address and a message.',
   verify: 'We couldn’t confirm you’re not a robot. Please try again.',

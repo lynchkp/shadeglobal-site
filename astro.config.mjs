@@ -19,7 +19,7 @@ export default defineConfig({
   cache: { provider: cacheCloudflare() },
   routeRules: Object.fromEntries(
     ['/', '/athletes', '/athletes/[slug]', '/news', '/news/[slug]', '/team', '/partners',
-     '/brand-development', '/contact', '/privacy', '/[slug]'].map((r) => [r, { maxAge: 3600, swr: 86400 }]),
+     '/brand-development', '/privacy', '/[slug]'].map((r) => [r, { maxAge: 3600, swr: 86400 }]),
   ),
   integrations: [
     react(), // the EmDash admin is a React app
