@@ -1,5 +1,5 @@
 ---
-import { Image } from 'emdash/ui';
+import Image from './CmsImage.astro';
 interface Props { athlete: any }
 const { athlete } = Astro.props;
 const sports: { label: string }[] = athlete.data.terms?.sport ?? [];

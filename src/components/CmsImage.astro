@@ -1,0 +1,10 @@
+---
+/**
+ * EmDash's <Image> keeps the original height when only a width is given,
+ * which crops the picture. This wrapper scales the height to match.
+ */
+import { Image } from 'emdash/ui';
+const { image, width, height, ...rest } = Astro.props as any;
+const h = height ?? (width && image?.width && image?.height ? Math.round((width * image.height) / image.width) : undefined);
+---
+<Image image={image} width={width} height={h} {...rest} />
