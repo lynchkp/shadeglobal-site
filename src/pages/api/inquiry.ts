@@ -48,16 +48,14 @@ export const POST: APIRoute = async ({ request, locals, redirect, url }) => {
   // Anonymous requests get EmDash's database through the request context.
   const db = getRequestContext()?.db ?? (locals as { emdash?: { db?: unknown } }).emdash?.db;
   if (!db) return back('error=server');
+  // Send the email alert first so its result can be stored on the inquiry.
+  // notifyInquiry never throws, so a failed alert never loses the inquiry.
+  const emailAlert = await notifyInquiry(data, url.origin);
   try {
-    await saveInquiry(db, data);
+    await saveInquiry(db, { ...data, email_alert: emailAlert });
   } catch (err) {
     console.error('[inquiry]', err);
     return back('error=server');
   }
-  // Email alert after the save; it never blocks or fails the submission.
-  const pending = notifyInquiry(data, url.origin);
-  const ctx = (locals as { cfContext?: { waitUntil?: (p: Promise<unknown>) => void } }).cfContext;
-  if (ctx?.waitUntil) ctx.waitUntil(pending);
-  else await pending;
   return back('sent=1');
 };

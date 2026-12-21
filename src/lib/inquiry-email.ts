@@ -15,7 +15,8 @@ import { env } from 'cloudflare:workers';
  *      verified domain it sends from onboarding@resend.dev, which Resend only
  *      delivers to the Resend account's own email address (fine for testing).
  *
- * Never throws: an inquiry is already saved in the admin before this runs.
+ * Never throws. Returns a short status that is stored on the inquiry, so a
+ * failed alert can be diagnosed from the admin.
  */
 type Inquiry = Record<string, unknown>;
 
@@ -47,15 +48,15 @@ function compose(d: Inquiry, adminUrl: string) {
   return { subject, text, html };
 }
 
-export async function notifyInquiry(d: Inquiry, siteOrigin: string) {
+export async function notifyInquiry(d: Inquiry, siteOrigin: string): Promise<string> {
   const to = str(e.INQUIRY_NOTIFY_TO).split(',').map((s) => s.trim()).filter(Boolean);
-  if (!to.length) return;
+  if (!to.length) return 'not sent: INQUIRY_NOTIFY_TO is not set';
   const { subject, text, html } = compose(d, `${siteOrigin}/_emdash/admin/content/inquiries`);
   const replyTo = str(d.email);
   try {
     if (e.EMAIL?.send && e.INQUIRY_NOTIFY_FROM) {
       await e.EMAIL.send({ to, from: { email: str(e.INQUIRY_NOTIFY_FROM), name: 'Shade Global website' }, replyTo, subject, text, html });
-      return;
+      return `sent via Cloudflare to ${to.length} recipient(s)`;
     }
     if (e.RESEND_API_KEY) {
       const from = e.INQUIRY_NOTIFY_FROM ? `Shade Global website <${str(e.INQUIRY_NOTIFY_FROM)}>` : 'Shade Global website <onboarding@resend.dev>';
@@ -64,11 +65,17 @@ export async function notifyInquiry(d: Inquiry, siteOrigin: string) {
         headers: { Authorization: `Bearer ${str(e.RESEND_API_KEY)}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ from, to, reply_to: replyTo, subject, text, html }),
       });
-      if (!res.ok) console.error('[inquiry email] Resend', res.status, (await res.text()).slice(0, 300));
-      return;
+      if (!res.ok) {
+        const why = (await res.text()).slice(0, 300);
+        console.error('[inquiry email] Resend', res.status, why);
+        return `failed: Resend ${res.status} ${why}`;
+      }
+      return `sent via Resend to ${to.length} recipient(s)`;
     }
     console.warn('[inquiry email] INQUIRY_NOTIFY_TO is set but no email provider is configured');
+    return 'not sent: no email provider configured (RESEND_API_KEY or EMAIL binding)';
   } catch (err) {
     console.error('[inquiry email]', err);
+    return `failed: ${String(err).slice(0, 300)}`;
   }
 }

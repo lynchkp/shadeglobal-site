@@ -30,13 +30,20 @@ export const INQUIRY_FIELDS = [
   { slug: 'message', label: 'Message', type: 'text' as const, required: true, searchable: true },
   { slug: 'page', label: 'Sent from page', type: 'string' as const },
   { slug: 'handled', label: 'Handled', type: 'boolean' as const, defaultValue: false },
+  { slug: 'email_alert', label: 'Email alert', type: 'string' as const },
 ];
 
 /** Create the collection on first use, so existing sites need no manual setup. */
 export async function ensureInquiries(db: any) {
   const registry = new SchemaRegistry(db);
   const existing = await registry.getCollection('inquiries');
-  if (existing) return;
+  if (existing) {
+    // Add fields introduced after the collection was first created.
+    for (const [i, f] of INQUIRY_FIELDS.entries()) {
+      if (!(await registry.getField('inquiries', f.slug))) await registry.createField('inquiries', { ...f, sortOrder: i } as any);
+    }
+    return;
+  }
   try {
     await registry.createCollection(INQUIRIES_COLLECTION as any);
   } catch (err) {
