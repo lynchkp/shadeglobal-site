@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/raleway";
+/* Italic face, so italics in CMS text are real italics rather than slanted. Loaded only when used. */
+@import "@fontsource-variable/raleway/wght-italic.css";
 
 /* Shade Global colour system.
    Two logo colours, measured from the original logo file, plus a neutral
@@ -34,7 +36,9 @@
 }
 
 @layer base {
-  html { @apply text-ink antialiased; }
+  /* Raleway defaults to old-style numerals, which bob up and down in phone
+     numbers, dates and results; lining numerals keep figures even. */
+  html { @apply text-ink antialiased; font-variant-numeric: lining-nums; }
   h1, h2, h3 { @apply font-extralight tracking-tight; }
   a { @apply text-brand-cyan-ink underline-offset-4 hover:underline; }
   ::selection { background: color-mix(in srgb, var(--color-brand-cyan) 25%, transparent); }
