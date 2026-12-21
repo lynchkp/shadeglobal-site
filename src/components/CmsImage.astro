@@ -1,10 +1,11 @@
 ---
 /**
  * EmDash's <Image> keeps the original height when only a width is given,
- * which crops the picture. This wrapper scales the height to match.
+ * which crops the picture. This wrapper scales the height to match, and
+ * defaults the WebP quality to 75 (visually the same, noticeably smaller).
  */
 import { Image } from 'emdash/ui';
-const { image, width, height, ...rest } = Astro.props as any;
+const { image, width, height, quality = 75, ...rest } = Astro.props as any;
 const h = height ?? (width && image?.width && image?.height ? Math.round((width * image.height) / image.width) : undefined);
 ---
-<Image image={image} width={width} height={h} {...rest} />
+<Image image={image} width={width} height={h} quality={quality} {...rest} />

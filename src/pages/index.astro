@@ -113,7 +113,7 @@ const rows = [
           <a href="/athletes" class="font-medium">All athletes →</a>
         </div>
         <div data-carousel class="relative mt-12" role="region" aria-roledescription="carousel" aria-label="Our athletes">
-          <ul data-track class="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul data-track class="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-6 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {featured.map((a) => (
               <li class="w-[78%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)]">
                 <AthleteCard athlete={a} />

@@ -8,7 +8,7 @@ const { post } = Astro.props;
   <a href={`/news/${post.id}`} class="block text-ink no-underline hover:no-underline">
     {post.data.featured_image && (
       <div class="overflow-hidden rounded-sm bg-mist-strong">
-        <Image image={post.data.featured_image} width={800} class="h-auto w-full transition duration-500 group-hover:scale-105" />
+        <Image image={post.data.featured_image} width={480} class="h-auto w-full transition duration-500 group-hover:scale-105" />
       </div>
     )}
     <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-brand-gray-ink">{formatDate(post.data.publishedAt ?? post.data.createdAt)}</p>
