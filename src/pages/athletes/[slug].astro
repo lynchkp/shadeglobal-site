@@ -11,7 +11,7 @@ const { slug } = Astro.params;
 if (!slug) return Astro.rewrite('/404');
 const { entry: athlete, cacheHint } = await getEmDashEntry('athletes', slug);
 if (!athlete) return Astro.rewrite('/404');
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (Astro.cache?.enabled) Astro.cache.set({ ...cacheHint, tags: [...(cacheHint.tags ?? []), 'news'] }); // the page lists news that mentions the athlete
 
 const d = athlete.data as any;
 const sports: { label: string; slug: string }[] = d.terms?.sport ?? [];
