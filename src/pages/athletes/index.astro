@@ -1,30 +1,17 @@
 ---
-import { getEmDashCollection, getTaxonomyTerms } from 'emdash';
+import { getEmDashCollection } from 'emdash';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import AthleteCard from '../../components/AthleteCard.astro';
 import { bySortOrder } from '../../lib/cms';
 
-const sport = Astro.url.searchParams.get('sport');
-const [{ entries, cacheHint }, sports] = await Promise.all([
-  getEmDashCollection('athletes', { status: 'published', ...(sport ? { where: { sport } } : {}) }),
-  getTaxonomyTerms('sport'),
-]);
+const { entries, cacheHint } = await getEmDashCollection('athletes', { status: 'published' });
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const athletes = [...entries].sort(bySortOrder);
-const usedSports = sports.filter((s: any) => (s.count ?? 1) > 0);
 ---
 <Base title="Our Athletes" description="Olympic, Paralympic and world champion athletes represented by Shade Global.">
   <PageHeader title="Our Athletes" intro="Shade Global has represented a diverse roster of champions across sport and entertainment for decades." />
   <div class="mx-auto max-w-7xl px-6 py-16">
-    {usedSports.length > 1 && (
-      <nav aria-label="Filter by sport" class="mb-12 flex flex-wrap gap-2">
-        <a href="/athletes" class:list={['rounded-full border px-4 py-1.5 text-sm no-underline hover:no-underline', !sport ? 'border-ink bg-ink text-white' : 'border-line-strong text-ink hover:border-ink']}>All</a>
-        {usedSports.map((s: any) => (
-          <a href={`/athletes?sport=${s.slug}`} class:list={['rounded-full border px-4 py-1.5 text-sm no-underline hover:no-underline', sport === s.slug ? 'border-ink bg-ink text-white' : 'border-line-strong text-ink hover:border-ink']}>{s.label}</a>
-        ))}
-      </nav>
-    )}
     {athletes.length === 0 ? (
       <p class="text-ink/70">No athletes to show yet.</p>
     ) : (
