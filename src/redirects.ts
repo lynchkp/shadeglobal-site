@@ -39,6 +39,37 @@ const NEWS_SLUGS: Record<string, string> = {
   'tom-scott-qualified-✅': 'tom-scott-qualified',
 };
 
+// Old profile posts for past clients, kept as drafts in the CMS. Send them to the roster.
+const UNPUBLISHED_PROFILES = new Set([
+  'aj-edelman',
+  'alec-yoder',
+  'alex-puccio-rock-climbing',
+  'angela-ruggiero-hockey',
+  'ayden-uhlir-equestrian-dressage',
+  'brooke-raboutou',
+  'chellsie-memmel-gymnast',
+  'chiaka-ogbogu',
+  'ed-brown-chefinnovator',
+  'favia-dubyk-climbing',
+  'haleigh-bryant-gymnastics',
+  'katherine-nye-weightlifting',
+  'katherine-nye-weightlifting-2',
+  'kendall-coyne-schofield-hockey',
+  'kiya-johnson',
+  'laurie-hernandez',
+  'luisa-blanco',
+  'mac-bohonnon-freestyle-aerialist',
+  'michal-smolen',
+  'nastia-liukin',
+  'riley-mccusker-gymnast',
+  'sasha-digiulian-climber',
+  'sloane-blakely-gymnast',
+  'sophia-herzog',
+  'taylor-phinney-cyclist',
+  'tom-scott',
+  'valentin-chmerkovskiy-pro-dancer',
+]);
+
 /** Returns the new path for an old WordPress URL, or null if it isn't one. */
 export function legacyRedirect(pathname: string): string | null {
   let path: string;
@@ -54,6 +85,7 @@ export function legacyRedirect(pathname: string): string | null {
   if (/^\d{4}$/.test(parts[0])) {
     if (parts.length >= 4 && /^\d{2}$/.test(parts[1]) && /^\d{2}$/.test(parts[2])) {
       const slug = parts[3].toLowerCase();
+      if (UNPUBLISHED_PROFILES.has(slug)) return '/athletes';
       return `/news/${NEWS_SLUGS[slug] ?? slug}`;
     }
     return '/news'; // date archives like /2024/ or /2024/07/
