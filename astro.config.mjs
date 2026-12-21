@@ -35,6 +35,14 @@ export default defineConfig({
           entrypoint: fileURLToPath(new URL('./src/plugins/athlete-tags.ts', import.meta.url)),
           capabilities: ['content:read', 'taxonomies:write'],
         },
+        {
+          // Sends the CMS's sign-in links and invites (Resend for now).
+          id: 'shade-site-email',
+          version: '1.0.0',
+          format: 'native',
+          entrypoint: fileURLToPath(new URL('./src/plugins/site-email.ts', import.meta.url)),
+          capabilities: ['hooks.email-transport:register'],
+        },
       ],
     }),
   ],

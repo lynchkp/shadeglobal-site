@@ -13,14 +13,14 @@ import fencer from '../assets/home/fencer-rio.jpg';
 import racer from '../assets/home/wheelchair-racer.jpg';
 
 const [athletesRes, newsRes, partnersRes] = await Promise.all([
-  getEmDashCollection('athletes', { status: 'published', where: { featured: true } }),
+  getEmDashCollection('athletes', { status: 'published' }),
   getEmDashCollection('news', { status: 'published', limit: 3, orderBy: { published_at: 'desc' } }),
   getEmDashCollection('partners', { status: 'published' }),
 ]);
 if (Astro.cache?.enabled) {
   for (const r of [athletesRes, newsRes, partnersRes]) Astro.cache.set(r.cacheHint);
 }
-const featured = [...athletesRes.entries].sort(bySortOrder).slice(0, 4);
+const featured = [...athletesRes.entries].sort(bySortOrder);
 const latestNews = newsRes.entries;
 const partners = [...partnersRes.entries].sort(bySortOrder);
 
@@ -112,8 +112,22 @@ const rows = [
           <h2 data-reveal class="text-4xl md:text-5xl">Our Athletes</h2>
           <a href="/athletes" class="font-medium">All athletes →</a>
         </div>
-        <div data-reveal-group class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((a) => <AthleteCard athlete={a} />)}
+        <div data-carousel class="relative mt-12" role="region" aria-roledescription="carousel" aria-label="Our athletes">
+          <ul data-track class="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {featured.map((a) => (
+              <li class="w-[78%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)]">
+                <AthleteCard athlete={a} />
+              </li>
+            ))}
+          </ul>
+          <div class="mt-6 flex items-center justify-end gap-3">
+            <button type="button" data-prev aria-label="Previous athletes" class="grid h-11 w-11 place-items-center rounded-full border border-ink/20 bg-white text-ink transition hover:border-brand-cyan hover:text-brand-cyan-ink">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            </button>
+            <button type="button" data-next aria-label="Next athletes" class="grid h-11 w-11 place-items-center rounded-full border border-ink/20 bg-white text-ink transition hover:border-brand-cyan hover:text-brand-cyan-ink">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -159,3 +173,24 @@ const rows = [
     </div>
   </section>
 </Base>
+
+<script>
+  // Athletes carousel: arrow buttons page through the cards, and it advances
+  // on its own every 5s (paused on hover/focus, off for reduced motion).
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const step = () => (track.querySelector('li')?.getBoundingClientRect().width ?? 300) + 24;
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const next = () => (atEnd() ? track.scrollTo({ left: 0 }) : track.scrollBy({ left: step() }));
+    const prev = () => (track.scrollLeft <= 4 ? track.scrollTo({ left: track.scrollWidth }) : track.scrollBy({ left: -step() }));
+    root.querySelector('[data-next]')?.addEventListener('click', next);
+    root.querySelector('[data-prev]')?.addEventListener('click', prev);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let paused = false;
+      for (const [ev, v] of [['mouseenter', true], ['mouseleave', false], ['focusin', true], ['focusout', false], ['touchstart', true]] as const)
+        root.addEventListener(ev, () => (paused = v), { passive: true });
+      setInterval(() => { if (!paused && !document.hidden) next(); }, 5000);
+    }
+  }
+</script>
+
