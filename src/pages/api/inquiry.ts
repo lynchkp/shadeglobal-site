@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getRequestContext } from 'emdash';
 import { env } from 'cloudflare:workers';
 import { INQUIRY_TYPES, saveInquiry } from '../../lib/inquiries';
+import { notifyInquiry } from '../../lib/inquiry-email';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clip = (v: FormDataEntryValue | null, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -17,7 +18,7 @@ async function turnstileOk(secret: string, token: string, ip: string | null) {
   return out.success === true;
 }
 
-export const POST: APIRoute = async ({ request, locals, redirect }) => {
+export const POST: APIRoute = async ({ request, locals, redirect, url }) => {
   const form = await request.formData();
   const back = (q: string) => redirect(`/contact?${q}#inquiry`, 303);
 
@@ -46,12 +47,17 @@ export const POST: APIRoute = async ({ request, locals, redirect }) => {
 
   // Anonymous requests get EmDash's database through the request context.
   const db = getRequestContext()?.db ?? (locals as { emdash?: { db?: unknown } }).emdash?.db;
-  if (!db) return back('error=server&why=nodb');
+  if (!db) return back('error=server');
   try {
     await saveInquiry(db, data);
   } catch (err) {
-    console.error('[inquiry]', err); return back('error=server&why=' + encodeURIComponent(String(err).slice(0,300)));
+    console.error('[inquiry]', err);
     return back('error=server');
   }
+  // Email alert after the save; it never blocks or fails the submission.
+  const pending = notifyInquiry(data, url.origin);
+  const ctx = (locals as { cfContext?: { waitUntil?: (p: Promise<unknown>) => void } }).cfContext;
+  if (ctx?.waitUntil) ctx.waitUntil(pending);
+  else await pending;
   return back('sent=1');
 };
