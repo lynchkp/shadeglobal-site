@@ -1,25 +1,47 @@
 ---
 import Logo from '../assets/brand/shade-global-logo-on-dark.svg';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props { items: { label: string; url: string; target?: string }[] }
+const { items } = Astro.props;
 const year = new Date().getFullYear();
+const onContact = Astro.url.pathname.startsWith('/contact');
+const heading = 'text-xs font-semibold uppercase tracking-widest text-white/60';
 ---
 <footer class="mt-24 bg-ink text-white/80">
-  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
+  {!onContact && (
+    <div class="border-b border-white/10">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-14 md:flex-row md:items-center">
+        <p class="text-3xl font-extralight text-white md:text-4xl">Let’s build something together.</p>
+        <a href="/contact#inquiry" class="rounded-full bg-brand-cyan px-7 py-3 font-semibold text-ink no-underline transition hover:-translate-y-0.5 hover:bg-white hover:no-underline">Work with us</a>
+      </div>
+    </div>
+  )}
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div>
       <a href="/" aria-label="Shade Global home" class="inline-block"><Logo class="h-auto w-28" /></a>
-      <p class="mt-4 text-sm">Sports Marketing and Entertainment Management</p>
+      <p class="mt-4 max-w-xs text-sm">Sports Marketing and Entertainment Management</p>
+      <SocialLinks tone="dark" class="mt-6" />
     </div>
-    <address class="text-sm not-italic leading-relaxed">
-      171 West 57th Street<br />New York, NY 10019<br /><br />
-      P.O. Box 1498<br />Ormond Beach, FL 32175
-    </address>
-    <div class="text-sm leading-relaxed">
-      <a class="text-white" href="tel:+12123075128">212.307.5128</a><br />
-      <a class="text-white" href="mailto:info@shadeglobal.com">info@shadeglobal.com</a>
-      <ul class="mt-4 flex gap-4">
-        <li><a class="text-brand-cyan" href="https://www.instagram.com/shadeglobal/">Instagram</a></li>
-        <li><a class="text-brand-cyan" href="https://twitter.com/ShadeGlobal">X</a></li>
-        <li><a class="text-brand-cyan" href="https://www.facebook.com/ShadeGlobal">Facebook</a></li>
+    <nav aria-label="Footer">
+      <h2 class={heading}>Explore</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {items.map((n) => <li><a href={n.url} target={n.target} class="text-white/80 hover:text-white">{n.label}</a></li>)}
       </ul>
+    </nav>
+    <div>
+      <h2 class={heading}>Offices</h2>
+      <address class="mt-4 text-sm not-italic leading-relaxed">
+        171 West 57th Street<br />New York, NY 10019<br /><br />
+        P.O. Box 1498<br />Ormond Beach, FL 32175
+      </address>
+    </div>
+    <div>
+      <h2 class={heading}>Contact</h2>
+      <p class="mt-4 space-y-2 text-sm leading-relaxed">
+        <a class="text-white hover:text-brand-cyan" href="tel:+12123075128">212.307.5128</a><br />
+        <a class="text-white hover:text-brand-cyan" href="mailto:info@shadeglobal.com">info@shadeglobal.com</a>
+      </p>
     </div>
   </div>
   <p class="border-t border-white/10 py-6 text-center text-xs text-white/60">© {year} Shade Global · <a href="/privacy" class="text-white/60 underline hover:text-white">Privacy policy</a></p>

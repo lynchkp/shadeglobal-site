@@ -100,9 +100,10 @@ const page = createPublicPageContext({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <link rel="icon" type="image/svg+xml" href="/brand/shade-global-logo.svg" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#16181b" />
     <EmDashHead page={page} />
     {shareIsCard && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
@@ -115,7 +116,7 @@ const page = createPublicPageContext({
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:p-3">Skip to content</a>
     <Header items={items} />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer items={items} />
     <EmDashBodyEnd page={page} />
     <Analytics />
   </body>
