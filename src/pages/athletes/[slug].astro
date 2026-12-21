@@ -18,7 +18,12 @@ const sports: { label: string; slug: string }[] = d.terms?.sport ?? [];
 const socials = ([
   ['Instagram', d.instagram], ['TikTok', d.tiktok], ['X', d.x], ['Facebook', d.facebook], ['YouTube', d.youtube], ['Website', d.website],
 ] as const).filter(([, url]) => url) as unknown as [Parameters<typeof SocialIcon>[0]['name'], string][];
-const { honors, timeline } = groupHighlights(d.highlights);
+const { honors, timeline: dated } = groupHighlights(d.highlights);
+// One list: undated career honors first, then results by year, newest first.
+const timeline = [
+  ...(honors.length ? [{ year: 'Career honors', items: honors.map((text) => ({ text, medal: null })) }] : []),
+  ...dated,
+];
 const news = await newsMentioning(d.title, 6);
 
 const photo = mediaUrl(d.photo);
@@ -77,17 +82,7 @@ const medalColor = { gold: 'bg-medal-gold', silver: 'bg-medal-silver', bronze: '
       </div>
     </header>
 
-    {honors.length > 0 && (
-      <section aria-label="Career honors" class="border-b border-line bg-mist pb-14 pt-14 md:pt-28">
-        <ul data-reveal-group class="mx-auto grid max-w-7xl gap-4 px-6 sm:grid-cols-2 lg:grid-cols-3">
-          {honors.map((h) => (
-            <li class="rounded-sm border-l-2 border-brand-cyan bg-white px-5 py-4 text-ink/85 shadow-sm">{h}</li>
-          ))}
-        </ul>
-      </section>
-    )}
-
-    <div class:list={['mx-auto grid max-w-7xl gap-16 px-6 pb-8 md:grid-cols-[7fr_5fr]', honors.length ? 'pt-16' : 'pt-16 md:pt-32']}>
+    <div class="mx-auto grid max-w-7xl gap-16 px-6 pb-8 pt-16 md:grid-cols-[7fr_5fr] md:pt-32">
       {d.bio?.length > 0 && (
         <section data-reveal>
           <h2 class="text-3xl">Background</h2>
