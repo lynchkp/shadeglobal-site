@@ -5,6 +5,7 @@ import react from '@astrojs/react';
 import { d1, r2 } from '@emdash-cms/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
+import { fileURLToPath } from 'node:url';
 import emdash from 'emdash/astro';
 
 export default defineConfig({
@@ -25,6 +26,16 @@ export default defineConfig({
     emdash({
       database: d1({ binding: 'DB', session: 'auto', coalesce: true }),
       storage: r2({ binding: 'MEDIA' }),
+      plugins: [
+        {
+          // Adds a news "Athletes in this story" tag for each new athlete.
+          id: 'shade-athlete-tags',
+          version: '1.0.0',
+          format: 'native',
+          entrypoint: fileURLToPath(new URL('./src/plugins/athlete-tags.ts', import.meta.url)),
+          capabilities: ['content:read', 'taxonomies:write'],
+        },
+      ],
     }),
   ],
   vite: { plugins: [tailwindcss()] },
