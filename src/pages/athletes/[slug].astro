@@ -124,7 +124,7 @@ const medalColor = { gold: 'bg-medal-gold', silver: 'bg-medal-silver', bronze: '
       <section class="mx-auto max-w-7xl px-6 pt-16">
         <div class="flex items-end justify-between gap-6 border-t border-line pt-16">
           <h2 data-reveal class="text-3xl md:text-4xl">{d.title} in the News</h2>
-          <a href={`/news?athlete=${slug}`} class="font-medium">All news →</a>
+          <a href="/news" class="font-medium">All news →</a>
         </div>
         <div data-reveal-group class="mt-10 grid gap-10 md:grid-cols-3">
           {news.slice(0, 3).map((p) => <NewsCard post={p} />)}

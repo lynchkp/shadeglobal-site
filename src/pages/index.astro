@@ -125,7 +125,7 @@ const rows = [
         <h2 data-reveal class="text-4xl md:text-5xl">Recent News</h2>
         <a href="/news" class="font-medium">All news →</a>
       </div>
-      <div data-reveal-group class="mt-12 grid gap-10 md:grid-cols-3">
+      <div data-reveal-group class="mt-12 grid items-start gap-10 md:grid-cols-3">
         {latestNews.map((p) => <NewsCard post={p} />)}
       </div>
     </section>
