@@ -5,6 +5,27 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
+export interface Inquiry {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  email: string;
+  organization?: string;
+  phone?: string;
+  inquiry_type?: "Brand partnership or endorsement" | "Speaking or appearance" | "Media or press" | "Athlete representation" | "Something else";
+  athlete?: string;
+  message: string;
+  page?: string;
+  handled?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Athlete {
   id: string;
   slug: string | null;
@@ -117,6 +138,7 @@ export interface Page {
 
 declare module "emdash" {
   interface EmDashCollections {
+    inquiries: Inquiry;
     athletes: Athlete;
     news: New;
     clients: Client;
