@@ -12,12 +12,12 @@ const partners = [...entries].sort(bySortOrder);
 <Base title="Partners" description="Brands and organizations Shade Global has partnered with.">
   <PageHeader title="Partners" intro="Shade Global works with athletes, institutions and artists in conjunction with sponsor companies." />
   <div class="mx-auto max-w-7xl px-6 py-16">
-    <ul data-reveal-group class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+    <ul data-reveal-group class="grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-6">
       {partners.map((p) => {
         const d = p.data as any;
-        const logo = <Image image={d.logo} width={320} alt={d.title} class="max-h-24 w-auto object-contain grayscale transition group-hover:grayscale-0" />;
+        const logo = <Image image={d.logo} width={240} alt={d.title} class="max-h-16 w-auto object-contain grayscale transition group-hover:grayscale-0" />;
         return (
-          <li class="group flex aspect-[3/2] items-center justify-center rounded-sm border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-cyan/40 hover:shadow-lg">
+          <li class="group flex aspect-[3/2] items-center justify-center rounded-sm border border-line bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-brand-cyan/40 hover:shadow-lg">
             {d.website ? <a href={d.website} rel="noopener" target="_blank" aria-label={d.title} class="flex h-full w-full items-center justify-center">{logo}</a> : logo}
           </li>
         );
