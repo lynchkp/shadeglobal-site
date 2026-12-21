@@ -1,5 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
 import { waitUntil } from 'cloudflare:workers';
+import { legacyRedirect } from './redirects';
 
 const IMAGE_CACHE_SECONDS = 60 * 60 * 24 * 365;
 
@@ -12,6 +13,11 @@ const IMAGE_CACHE_SECONDS = 60 * 60 * 24 * 365;
  *   published later would otherwise linger until it expires.
  */
 export const onRequest = defineMiddleware(async (context, next) => {
+  const { pathname } = context.url;
+  if (!pathname.startsWith('/_') && (context.request.method === 'GET' || context.request.method === 'HEAD')) {
+    const target = legacyRedirect(pathname);
+    if (target && target !== pathname) return context.redirect(target, 301);
+  }
   if (context.url.pathname === '/_image' && context.request.method === 'GET') {
     const cache = (globalThis as any).caches?.default as Cache | undefined;
     const key = new Request(context.url.toString(), { method: 'GET' });
