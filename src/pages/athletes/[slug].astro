@@ -5,13 +5,13 @@ import Image from '../../components/CmsImage.astro';
 import Base from '../../layouts/Base.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import SocialIcon from '../../components/SocialIcon.astro';
-import { absoluteUrl, groupHighlights, mediaUrl, newsMentioning, plainText } from '../../lib/cms';
+import { absoluteUrl, groupHighlights, mediaUrl, newsForAthlete, plainText } from '../../lib/cms';
 
 const { slug } = Astro.params;
 if (!slug) return Astro.rewrite('/404');
 const { entry: athlete, cacheHint } = await getEmDashEntry('athletes', slug);
 if (!athlete) return Astro.rewrite('/404');
-if (Astro.cache?.enabled) Astro.cache.set({ ...cacheHint, tags: [...(cacheHint.tags ?? []), 'news'] }); // the page lists news that mentions the athlete
+if (Astro.cache?.enabled) Astro.cache.set({ ...cacheHint, tags: [...(cacheHint.tags ?? []), 'news'] }); // the page lists news tagged with the athlete
 
 const d = athlete.data as any;
 const sports: { label: string; slug: string }[] = d.terms?.sport ?? [];
@@ -24,7 +24,7 @@ const timeline = [
   ...(honors.length ? [{ year: 'Career honors', items: honors.map((text) => ({ text, medal: null })) }] : []),
   ...dated,
 ];
-const news = await newsMentioning(d.title, 6);
+const news = await newsForAthlete(slug, 3);
 
 const photo = mediaUrl(d.photo);
 const person = {

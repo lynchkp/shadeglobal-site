@@ -1,4 +1,4 @@
-import { getEmDashEntry, search, type PortableTextBlock } from 'emdash';
+import { getEmDashCollection, type PortableTextBlock } from 'emdash';
 
 /** Sort by an integer `sort_order` field, lowest first, then by title. */
 export function bySortOrder<T extends { data: { sort_order?: number | null; title: string } }>(a: T, b: T) {
@@ -44,15 +44,17 @@ export function absoluteUrl(pathOrUrl: string | null | undefined, origin: string
 }
 
 /**
- * News posts that mention an athlete by name, newest first. Uses the CMS
- * full-text index, so imported WordPress posts match without any tagging.
+ * The newest published news posts tagged with an athlete in the hidden
+ * "Athletes in this story" list on each news post.
  */
-export async function newsMentioning(name: string, limit = 12) {
-  const phrase = `"${name.replace(/"/g, '')}"`;
-  const { items } = await search(phrase, { collections: ['news'], limit });
-  const entries = await Promise.all(items.map((r) => getEmDashEntry('news', r.slug ?? r.id).then((x) => x.entry)));
-  const date = (e: any) => new Date(e.data.publishedAt ?? e.data.createdAt ?? 0).getTime();
-  return entries.filter(Boolean).sort((a: any, b: any) => date(b) - date(a));
+export async function newsForAthlete(athleteSlug: string, limit = 3) {
+  const { entries } = await getEmDashCollection('news', {
+    status: 'published',
+    where: { athlete: athleteSlug },
+    orderBy: { published_at: 'desc' },
+    limit,
+  });
+  return entries;
 }
 
 export interface HighlightGroup { year: string | null; items: { text: string; medal: 'gold' | 'silver' | 'bronze' | null }[] }

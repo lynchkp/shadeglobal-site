@@ -481,6 +481,37 @@
 					"label": "Weightlifting"
 				}
 			]
+		},
+		{
+			"name": "athlete",
+			"label": "Athletes in this story",
+			"labelSingular": "Athlete",
+			"hierarchical": false,
+			"collections": [
+				"news"
+			],
+			"terms": [
+				{
+					"slug": "skye-blakely",
+					"label": "Skye Blakely"
+				},
+				{
+					"slug": "ilia-malinin",
+					"label": "Ilia Malinin"
+				},
+				{
+					"slug": "laurie-hernandez",
+					"label": "Laurie Hernandez"
+				},
+				{
+					"slug": "tatyana-mcfadden",
+					"label": "Tatyana McFadden"
+				},
+				{
+					"slug": "colin-duffy",
+					"label": "Colin Duffy"
+				}
+			]
 		}
 	],
 	"menus": [
