@@ -18,6 +18,7 @@ export interface Inquiry {
   message: string;
   page?: string;
   handled?: boolean;
+  email_alert?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
