@@ -5,18 +5,9 @@ import SocialLinks from './SocialLinks.astro';
 interface Props { items: { label: string; url: string; target?: string }[] }
 const { items } = Astro.props;
 const year = new Date().getFullYear();
-const onContact = Astro.url.pathname.startsWith('/contact');
 const heading = 'text-xs font-semibold uppercase tracking-widest text-white/60';
 ---
 <footer class="mt-24 bg-ink text-white/80">
-  {!onContact && (
-    <div class="border-b border-white/10">
-      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-14 md:flex-row md:items-center">
-        <p class="text-3xl font-extralight text-white md:text-4xl">Let’s build something together.</p>
-        <a href="/contact#inquiry" class="rounded-full bg-brand-cyan px-7 py-3 font-semibold text-ink no-underline transition hover:-translate-y-0.5 hover:bg-white hover:no-underline">Work with us</a>
-      </div>
-    </div>
-  )}
   <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div>
       <a href="/" aria-label="Shade Global home" class="inline-block"><Logo class="h-auto w-28" /></a>

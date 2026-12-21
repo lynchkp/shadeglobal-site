@@ -17,14 +17,13 @@ const isActive = (url: string) => url !== '/' && (path === url || path.startsWit
           <svg class="h-6 w-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           <svg class="hidden h-6 w-6 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </summary>
-        <div class="absolute inset-x-0 top-full border-b border-line bg-white px-6 pb-8 pt-2 shadow-lg">
+        <div class="absolute inset-x-0 top-full border-b border-line bg-white px-6 pb-4 pt-2 shadow-lg">
           <ul class="divide-y divide-line">
             {items.map((n) => (
               <li><a href={n.url} target={n.target} aria-current={isActive(n.url) ? 'page' : undefined}
                      class:list={['block py-4 text-xl font-light no-underline hover:no-underline', isActive(n.url) ? 'text-brand-cyan-ink' : 'text-ink']}>{n.label}</a></li>
             ))}
           </ul>
-          <a href="/contact#inquiry" class="mt-6 inline-block rounded-full bg-brand-cyan-ink px-7 py-3 font-semibold text-white no-underline hover:bg-brand-cyan-deep hover:no-underline">Work with us</a>
         </div>
       </details>
       <ul class="hidden items-center gap-7 text-sm font-medium md:flex">
