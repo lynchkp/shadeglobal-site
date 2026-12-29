@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import { getEmDashCollection } from 'emdash';
-import CmsImage from '../components/CmsImage.astro';
 import Base from '../layouts/Base.astro';
 import AthleteCard from '../components/AthleteCard.astro';
 import NewsCard from '../components/NewsCard.astro';
@@ -12,17 +11,15 @@ import gymnast from '../assets/home/gymnast-rio.jpg';
 import fencer from '../assets/home/fencer-rio.jpg';
 import racer from '../assets/home/wheelchair-racer.jpg';
 
-const [athletesRes, newsRes, partnersRes] = await Promise.all([
+const [athletesRes, newsRes] = await Promise.all([
   getEmDashCollection('athletes', { status: 'published' }),
   getEmDashCollection('news', { status: 'published', limit: 3, orderBy: { published_at: 'desc' } }),
-  getEmDashCollection('partners', { status: 'published' }),
 ]);
 if (Astro.cache?.enabled) {
-  for (const r of [athletesRes, newsRes, partnersRes]) Astro.cache.set(r.cacheHint);
+  for (const r of [athletesRes, newsRes]) Astro.cache.set(r.cacheHint);
 }
 const featured = [...athletesRes.entries].sort(bySortOrder);
 const latestNews = newsRes.entries;
-const partners = [...partnersRes.entries].sort(bySortOrder);
 
 const rows = [
   {
@@ -141,21 +138,6 @@ const rows = [
       </div>
       <div data-reveal-group class="mt-12 grid items-start gap-10 md:grid-cols-3">
         {latestNews.map((p) => <NewsCard post={p} />)}
-      </div>
-    </section>
-  )}
-
-  {partners.length > 0 && (
-    <section class="border-y border-line py-16">
-      <div class="mx-auto max-w-7xl px-6">
-        <p class="text-center text-xs font-semibold uppercase tracking-widest text-brand-gray-ink">Partners</p>
-        <ul data-reveal-group class="mt-10 grid grid-cols-2 items-center gap-x-10 gap-y-8 sm:grid-cols-4 lg:grid-cols-8">
-          {partners.map((p) => (
-            <li class="flex h-16 items-center justify-center">
-              <CmsImage image={p.data.logo} width={240} alt={p.data.title} class="max-h-16 w-auto object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )}
