@@ -2,6 +2,7 @@ import { defineMiddleware } from 'astro:middleware';
 import { waitUntil } from 'cloudflare:workers';
 import { legacyRedirect } from './redirects';
 
+const PRODUCTION_HOST = 'shadeglobal.com';
 const IMAGE_CACHE_SECONDS = 60 * 60 * 24 * 365;
 
 /**
@@ -13,7 +14,12 @@ const IMAGE_CACHE_SECONDS = 60 * 60 * 24 * 365;
  *   published later would otherwise linger until it expires.
  */
 export const onRequest = defineMiddleware(async (context, next) => {
-  const { pathname } = context.url;
+  const { pathname, hostname } = context.url;
+  if (hostname === 'www.shadeglobal.com') {
+    const url = new URL(context.url);
+    url.hostname = PRODUCTION_HOST;
+    return Response.redirect(url.toString(), 301);
+  }
   if (!pathname.startsWith('/_') && (context.request.method === 'GET' || context.request.method === 'HEAD')) {
     const target = legacyRedirect(pathname);
     if (target && target !== pathname) return context.redirect(target, 301);
@@ -31,7 +37,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return response;
   }
 
-  const response = await next();
+  let response = await next();
+  // Keep the workers.dev preview (and any other non-production host) out of search results.
+  if (hostname !== PRODUCTION_HOST) {
+    response = new Response(response.body, response);
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
   if (response.status >= 400 && context.cache?.enabled) context.cache.set(false);
   return response;
 });
